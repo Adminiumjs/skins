@@ -1,0 +1,88 @@
+# Publishing on merge (plan 86 P3). Each skin folder the push changed (and any folder the ledger has
+# no release of yet) becomes the next version of add-on skin-<app>-<slug>: manifest generated, N8
+# applied, packed, uploaded to downloads.adminium.dev/add-ons/<key>/ and read back, its listing shots
+# made from that package; then RELEASES.json is committed. adminium.dev's release sync reads it.
+#
+# BEFORE THE FIRST RUN: the Adminiumjs organization grants this repository the variables
+# R2_ACCOUNT_ID + R2_BUCKET and the secrets R2_ACCESS_KEY_ID + R2_SECRET_ACCESS_KEY (the downloads
+# bucket, write-once, as for the add-ons repository); for the listing shots LISTING_SHOTS_BUCKET +
+# LISTING_SHOTS_BASE_URL and LISTING_SHOTS_ACCESS_KEY_ID + LISTING_SHOTS_SECRET_ACCESS_KEY. The
+# branch rules let GitHub Actions push the ledger commit to main.
+name: Publish
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'skins/**'
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: publish
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    permissions:
+      contents: write # the ledger commit
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+          ref: main
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .node-version
+
+      - name: Refuse to start without the bucket credentials
+        env:
+          R2_ACCOUNT_ID: ${{ vars.R2_ACCOUNT_ID }}
+          R2_BUCKET: ${{ vars.R2_BUCKET }}
+          HAS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID != '' }}
+          HAS_SECRET: ${{ secrets.R2_SECRET_ACCESS_KEY != '' }}
+        run: |
+          missing=()
+          [ -n "$R2_ACCOUNT_ID" ] || missing+=('variable R2_ACCOUNT_ID')
+          [ -n "$R2_BUCKET" ] || missing+=('variable R2_BUCKET')
+          [ "$HAS_KEY_ID" = true ] || missing+=('secret R2_ACCESS_KEY_ID')
+          [ "$HAS_SECRET" = true ] || missing+=('secret R2_SECRET_ACCESS_KEY')
+          if [ "${#missing[@]}" -gt 0 ]; then echo "::error::not granted to this repository: ${missing[*]}"; exit 1; fi
+
+      - name: Install the pinned engine and browser
+        run: |
+          npm ci --prefix engine --ignore-scripts --no-audit --no-fund
+          node scripts/verify-lock.mjs
+          engine/node_modules/.bin/playwright install --with-deps chromium
+
+      - name: Pack, upload, shoot
+        env:
+          BEFORE: ${{ github.event.before }}
+          AFTER: ${{ github.sha }}
+          R2_ACCOUNT_ID: ${{ vars.R2_ACCOUNT_ID }}
+          R2_BUCKET: ${{ vars.R2_BUCKET }}
+          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          LISTING_SHOTS_BUCKET: ${{ vars.LISTING_SHOTS_BUCKET }}
+          LISTING_SHOTS_BASE_URL: ${{ vars.LISTING_SHOTS_BASE_URL }}
+          LISTING_SHOTS_ACCESS_KEY_ID: ${{ secrets.LISTING_SHOTS_ACCESS_KEY_ID }}
+          LISTING_SHOTS_SECRET_ACCESS_KEY: ${{ secrets.LISTING_SHOTS_SECRET_ACCESS_KEY }}
+        run: node scripts/publish.mjs --before "$BEFORE" --after "$AFTER"
+
+      - name: Commit the ledger
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          git diff --quiet -- RELEASES.json && { echo "no new release"; exit 0; }
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add RELEASES.json
+          git commit -m "chore: release $(node -e 'const r=require("./RELEASES.json").releases.at(-1);console.log(r.key+" "+r.version)')"
+          auth="$(printf 'x-access-token:%s' "$GITHUB_TOKEN" | base64 -w0)"
+          git -c "http.extraheader=AUTHORIZATION: basic $auth" pull --rebase origin main
+          git -c "http.extraheader=AUTHORIZATION: basic $auth" push origin HEAD:main

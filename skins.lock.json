@@ -1,0 +1,129 @@
+{
+  "format": "adminium-skins-lock/1",
+  "note": "What the check runs on: the engine (engine/package-lock.json pins every npm package by sha512; the commit is the release tag's) and each app's released package by its sha512 from the marketplace. Refresh with: node scripts/update-lock.mjs",
+  "engine": {
+    "package": "@adminiumjs/adminium",
+    "version": "0.3.93-rc.0",
+    "commit": "29113bdaadc0bcdef8f6fd8c0020a2361d628744",
+    "integrity": "sha512-SOPTAs8DidOMp1cM/WaLHFd6yFyRcw3j0cOcwcS9RA+cGbYmf4dq0jMcI/j5Nt0X0JDw+bfanheRYxjeS/zRLg=="
+  },
+  "apps": {
+    "maker": {
+      "version": "0.2.14",
+      "integrity": "sha512-JUtY1YQoldE37LCHNrk0q0oiqI4D4sbLLDXUdG6k0Shj/YfN/tMHx7BGbFhYcLvr0OkMn0cu0KZKOPIacwdaCA==",
+      "url": "https://downloads.adminium.dev/apps/maker/maker-0.2.14.tgz",
+      "requires": [
+        "customiser"
+      ],
+      "paths": [
+        ""
+      ]
+    },
+    "ecommerce-shop": {
+      "version": "0.2.33",
+      "integrity": "sha512-mCz4BXAAKGQhk6AIQ3af23CVWj38k1HilnlcbnocuIG8z+faB8KWL8mG/tpdSNwaFZQMho+HOiaZhFGuqEIwDA==",
+      "url": "https://downloads.adminium.dev/apps/ecommerce-shop/ecommerce-shop-0.2.33.tgz",
+      "requires": [],
+      "paths": [
+        ""
+      ]
+    },
+    "printing": {
+      "version": "0.2.10",
+      "integrity": "sha512-IqQ3ekJxeu6lK/oSUx5ALR/efbJSYXsYSsyqL5zmkS343Tas/8Difl2zelo/badNVYv1ck9CIxNuRtVd7LEv6g==",
+      "url": "https://downloads.adminium.dev/apps/printing/printing-0.2.10.tgz",
+      "requires": [
+        "customiser"
+      ],
+      "paths": [
+        ""
+      ]
+    },
+    "bookings": {
+      "version": "0.2.5",
+      "integrity": "sha512-zzsB7z0vwJ1YJkaSwXS6RcXCruhZ6G12OGMrW3KV8LihZfIfUUoPZI1pp5OP4lQrONk05+8MDgrCrKHEFu/sQQ==",
+      "url": "https://downloads.adminium.dev/apps/bookings/bookings-0.2.5.tgz",
+      "requires": [],
+      "paths": [
+        ""
+      ]
+    },
+    "ordering": {
+      "version": "0.3.5",
+      "integrity": "sha512-yb3NaHeDY77hH6JEOseW4lWHyHqN5g28MbQvB1gwvcR8+ljqkl3IxNJ+7xLs0EXeJ5hNC3jGT3xxJND41COs1Q==",
+      "url": "https://downloads.adminium.dev/apps/ordering/ordering-0.3.5.tgz",
+      "requires": [],
+      "paths": [
+        ""
+      ]
+    },
+    "hotel": {
+      "version": "0.3.7",
+      "integrity": "sha512-gFlbg0bQQdhyKwUwiX7lg2l0qA1EMvOkelVpD5AP5hzr0njaU5QfILT3lC1gLAaMWWsDdKQf9Dj0OuChnotcZQ==",
+      "url": "https://downloads.adminium.dev/apps/hotel/hotel-0.3.7.tgz",
+      "requires": [],
+      "paths": [
+        ""
+      ]
+    },
+    "events": {
+      "version": "0.2.8",
+      "integrity": "sha512-M1nXEJY4+mX6Mdf06oHv49ehp3+ObGwGsVx9lkSIkGqdV3bnyvWm0DPmVOW2K0VgpeDXTLCoVQKQEqAvLJWVew==",
+      "url": "https://downloads.adminium.dev/apps/events/events-0.2.8.tgz",
+      "requires": [],
+      "paths": [
+        ""
+      ]
+    },
+    "clinic": {
+      "version": "0.3.6",
+      "integrity": "sha512-sZ+aUr6lRBoxvRPRW1sogj/0sLHkg0kFyqf/Js8Yb3vbTCW+Rgf9fARnohn06DqQ0x+zmI5dnZIYO2RMNXV+bg==",
+      "url": "https://downloads.adminium.dev/apps/clinic/clinic-0.3.6.tgz",
+      "requires": [],
+      "paths": [
+        ""
+      ]
+    },
+    "clients": {
+      "version": "0.2.8",
+      "integrity": "sha512-94OmCwQ2Lraf8JRjkKk0Z/1MVOUyQYjRS2o2ibOhFtwiR0D2adZ8arzoP9maqnTzY9NLKGQEAN37wx9woGwedQ==",
+      "url": "https://downloads.adminium.dev/apps/clients/clients-0.2.8.tgz",
+      "requires": [
+        "invoices"
+      ],
+      "paths": [
+        ""
+      ]
+    },
+    "pos": {
+      "version": "0.3.4",
+      "integrity": "sha512-btGi1/Bzl/LZVYPDyjUBYHk9QaO8mTSJA+eiPqxgVJN8z1+vxROyzJ9wihUwLCbXgfaCY1RAFZ0DprMrkPZXgQ==",
+      "url": "https://downloads.adminium.dev/apps/pos/pos-0.3.4.tgz",
+      "requires": [],
+      "paths": [
+        ""
+      ]
+    },
+    "crm": {
+      "version": "0.2.11",
+      "integrity": "sha512-Z6EwlRRVwlDujPfcK37SaarAH7VCoaZx1J0AiteOK5zVrMsqsYV3ZdtVmMxC3bJhHLCA8sFtwjZXSrZ4LXydKQ==",
+      "url": "https://downloads.adminium.dev/apps/crm/crm-0.2.11.tgz",
+      "requires": [],
+      "paths": [
+        ""
+      ]
+    }
+  },
+  "addOns": {
+    "customiser": {
+      "version": "1.0.39",
+      "integrity": "sha512-u/spJT4Yk2JcpEo7a4Amp04A+rjTGehe17E6dkcZyXQ9U/9VD+W6MqMxrEfHFkxOjZ+ZoPZem2x39yKeZCxz/A==",
+      "url": "https://downloads.adminium.dev/add-ons/customiser/customiser-1.0.39.tgz"
+    },
+    "invoices": {
+      "version": "1.0.39",
+      "integrity": "sha512-/yomX6tj7ZrSMRTJXlZCOhcWMDIom5H9n78+S2YbAxetsTueSgE6cG04Y7RzZa4atDgLfpkIH7mJAMDtauNYrQ==",
+      "url": "https://downloads.adminium.dev/add-ons/invoices/invoices-1.0.39.tgz"
+    }
+  }
+}

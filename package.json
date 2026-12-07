@@ -1,0 +1,13 @@
+{
+  "name": "adminiumjs-skins",
+  "private": true,
+  "description": "The catalog's skins for Adminium apps: review, then publishing on merge.",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=22.14.0"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.mjs"
+  }
+}
