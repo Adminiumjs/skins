@@ -53,10 +53,14 @@ test('the trusted review: main only, its three permissions, never the head check
   assert.doesNotMatch(text, /R2_ACCESS_KEY_ID|R2_BUCKET/, 'the downloads bucket is never here');
 });
 
-test('publishing: pushes to main only, contents write, never cancelled half way', () => {
+test('publishing: pushes to main only, a read-only token, the ledger by deploy key, never cancelled half way', () => {
   const text = read('publish.yml');
   assert.match(text, /push:\n {4}branches: \[main\]/);
-  assert.doesNotMatch(text, /pull_request/);
-  assert.match(text, /permissions:\n {6}contents: write/);
+  assert.doesNotMatch(text, /pull_request|contents: write/);
+  assert.match(text, /permissions:\n {6}contents: read/);
   assert.match(text, /cancel-in-progress: false/);
+  const commit = text.slice(text.indexOf('- name: Commit the ledger'));
+  assert.match(commit, /DEPLOY_KEY: \$\{\{ secrets\.SKINS_LEDGER_DEPLOY_KEY \}\}/);
+  assert.match(commit, /StrictHostKeyChecking=yes/);
+  assert.equal(text.split('SKINS_LEDGER_DEPLOY_KEY }}').length - 1, 1, 'the key is in one step only');
 });

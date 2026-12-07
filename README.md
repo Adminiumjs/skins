@@ -33,8 +33,12 @@ here is MIT.
 3. **Labels:** add `author-confirmed`.
 4. **Branch rules on main:**
    - require a pull request and the status `skins/review`;
-   - allow GitHub Actions to push, for the publish job's `RELEASES.json` commit;
+   - let deploy keys past it: the publish job pushes its `RELEASES.json` commit with the write
+     deploy key in the secret `SKINS_LEDGER_DEPLOY_KEY`;
    - no force pushes.
+
+   Done on 2026-12-07: ruleset "main: reviewed skins only" (org admins and deploy keys bypass),
+   and a deploy key "publish: RELEASES.json commit" with its private half in the secret.
 5. **Variables and secrets** (organization or repository):
    - Downloads, as granted to `Adminiumjs/add-ons`: variables `R2_ACCOUNT_ID` and `R2_BUCKET`;
      secrets `R2_ACCESS_KEY_ID` and `R2_SECRET_ACCESS_KEY` (write-once Object Read & Write).
