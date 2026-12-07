@@ -36,8 +36,9 @@ skins/<app>/<slug>/
   a script, the lock or a second folder fails its review.
 - **Sign off every commit** (`git commit -s`). Your `Signed-off-by` line says:
   - you have the right to give the skin;
-  - it is MIT and its fonts are OFL;
-  - Adminium may republish it with small fixes.
+  - you license it under the MIT licence, and Adminium may publish it in its catalog with small
+    fixes, crediting you;
+  - its fonts are OFL.
 
   These are the same three things the form asks you to tick. There is no CLA.
 - **A new version of your own skin** is a pull request on your skin's own folder. A maintainer
