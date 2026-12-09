@@ -21,6 +21,8 @@ test('a file is read out of a registry tarball by its path', () => {
 test('the tarball form is fetched from registry.npmjs.org only, and https only', async () => {
   const table = { [TGZ]: tgz({ 'package/files/a.woff2': font }) };
   assert.deepEqual(await upstreamBytes(`${TGZ}#package/files/a.woff2`, bytesFrom(table)), font);
+  // Without npm's folder, as the engine's kit takes it too.
+  assert.deepEqual(await upstreamBytes(`${TGZ}#files/a.woff2`, bytesFrom(table)), font);
   await assert.rejects(upstreamBytes('https://evil.example/x.tgz#package/files/a.woff2', bytesFrom(table)), /registry\.npmjs\.org only/);
   await assert.rejects(upstreamBytes('http://registry.npmjs.org/x.tgz#a', bytesFrom(table)), /not https/);
   await assert.rejects(upstreamBytes(`${TGZ}#package/files/b.woff2`, bytesFrom(table)), /is not in/);

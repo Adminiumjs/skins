@@ -4,7 +4,9 @@
 //
 //   <npm tarball url>#<path inside it>   the Designer and `skin new` write this form: the tarball
 //                                        is fetched from registry.npmjs.org (only there) and the
-//                                        file read out of it;
+//                                        file read out of it; the path as npm lists it
+//                                        (`package/files/…`) or without npm's folder (`files/…`),
+//                                        both of which the engine's kit takes;
 //   https://…/<file>.woff2               the older form, fetched as it is (https only).
 //
 // The engine's own `skin check --catalog` at 0.3.93-rc.0 fetches the first form as a plain
@@ -71,7 +73,9 @@ export async function upstreamBytes(address, fetchBytes) {
   if (hash !== -1 && /\.tgz$/.test(url.pathname)) {
     if (!TARBALL_HOSTS.has(url.hostname)) throw new Error(`a package tarball is read from registry.npmjs.org only, not ${url.hostname}`);
     const path = address.slice(hash + 1);
-    const file = tarFile(await fetchBytes(url.href, TARBALL_MAX), path);
+    // npm keeps a package under `package/`; an address may name the file with or without it, as the engine reads it.
+    const tgz = await fetchBytes(url.href, TARBALL_MAX);
+    const file = tarFile(tgz, path) ?? (path.startsWith('package/') ? null : tarFile(tgz, `package/${path}`));
     if (file === null) throw new Error(`${path} is not in ${url.href}`);
     return file;
   }
