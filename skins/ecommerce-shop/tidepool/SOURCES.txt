@@ -1,0 +1,1 @@
+# Each font file and the upstream file it is: "fonts/<file>.woff2 <https address>"
