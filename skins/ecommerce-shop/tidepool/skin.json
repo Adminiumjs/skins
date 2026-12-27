@@ -1,0 +1,191 @@
+{
+  "kit": "1.3",
+  "of": {
+    "app": "ecommerce-shop",
+    "contract": "1.7"
+  },
+  "name": "Tidepool",
+  "defaultLanguage": "en",
+  "tokens": {
+    "light": {
+      "--bg": "#f1f7f6",
+      "--surface": "#ffffff",
+      "--surface-2": "#e6f1ef",
+      "--surface-3": "#d6e7e4",
+      "--border": "#c9dcd9",
+      "--border-strong": "#a5c3bf",
+      "--border-control": "#5d7a77",
+      "--fg": "#10292b",
+      "--fg-muted": "#35514f",
+      "--fg-subtle": "#48635f",
+      "--accent": "#0f5e63",
+      "--accent-fg": "#ffffff",
+      "--accent-2": "#ffe08a",
+      "--accent-2-fg": "#4a3300",
+      "--pos": "#1e6b45",
+      "--warn": "#8a5a00",
+      "--danger": "#a5281e",
+      "--info": "#245a8c",
+      "--shadow-color": "rgba(16, 60, 62, .14)",
+      "--radius-card": "20px",
+      "--radius-control": "12px",
+      "--radius-chip": "999px",
+      "--radius-pill": "999px"
+    },
+    "dark": {
+      "--bg": "#081a1c",
+      "--surface": "#0e2629",
+      "--surface-2": "#143034",
+      "--surface-3": "#1c3d41",
+      "--border": "#24484c",
+      "--border-strong": "#3a6468",
+      "--border-control": "#7fa6a6",
+      "--fg": "#e9f5f3",
+      "--fg-muted": "#bad3d0",
+      "--fg-subtle": "#9fbdb9",
+      "--accent": "#7fd6cf",
+      "--accent-fg": "#062022",
+      "--accent-2": "#6a3322",
+      "--accent-2-fg": "#ffe6da",
+      "--pos": "#7fd1a0",
+      "--warn": "#e5b45c",
+      "--danger": "#f08a80",
+      "--info": "#86bde0",
+      "--shadow-color": "rgba(0, 0, 0, .5)"
+    }
+  },
+  "slots": {
+    "home.hero": {
+      "t": "stack",
+      "tag": "section",
+      "cls": "tp-hero",
+      "c": [
+        {
+          "t": "heading",
+          "level": 1,
+          "text": "{title}",
+          "cls": "tp-hero-title"
+        },
+        {
+          "t": "text",
+          "text": "{sub}",
+          "cls": "tp-hero-sub",
+          "when": "sub"
+        },
+        {
+          "t": "link",
+          "to": "{cta.to}",
+          "cls": "tp-hero-cta",
+          "c": [
+            {
+              "t": "row",
+              "on": "accent",
+              "cls": "tp-hero-btn",
+              "c": [
+                {
+                  "t": "text",
+                  "text": "{cta.label}",
+                  "cls": "tp-hero-label",
+                  "inline": true
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "product.card": {
+      "t": "stack",
+      "tag": "article",
+      "cls": "tp-card",
+      "c": [
+        {
+          "t": "link",
+          "to": "{item.to}",
+          "cls": "tp-card-link",
+          "c": [
+            {
+              "t": "grid",
+              "cls": "tp-card-photo",
+              "c": [
+                {
+                  "t": "image",
+                  "src": "{item.picture}",
+                  "when": "item.picture",
+                  "decorative": true,
+                  "cls": "tp-card-img"
+                },
+                {
+                  "t": "stack",
+                  "when": "!item.picture",
+                  "cls": "tp-card-ph",
+                  "c": [
+                    {
+                      "t": "icon",
+                      "name": "{item.icon}",
+                      "cls": "tp-card-icon"
+                    }
+                  ]
+                },
+                {
+                  "t": "row",
+                  "when": "item.isNew",
+                  "on": "accent-2",
+                  "cls": "tp-card-new",
+                  "c": [
+                    {
+                      "t": "text",
+                      "text": "{t.new}",
+                      "cls": "tp-card-newword",
+                      "inline": true
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "t": "heading",
+              "level": 3,
+              "text": "{item.name}",
+              "cls": "tp-card-name"
+            }
+          ]
+        },
+        {
+          "t": "row",
+          "cls": "tp-card-foot",
+          "c": [
+            {
+              "t": "text",
+              "parts": [
+                {
+                  "text": "{item.price}",
+                  "mono": true
+                }
+              ],
+              "inline": true,
+              "cls": "tp-card-price"
+            },
+            {
+              "t": "text",
+              "text": "{item.stockLabel}",
+              "cls": "tp-card-stock",
+              "when": "item.stockLabel",
+              "inline": true
+            }
+          ]
+        },
+        {
+          "t": "text",
+          "text": "{item.priceNote}",
+          "cls": "tp-card-note",
+          "when": "item.priceNote"
+        }
+      ]
+    }
+  },
+  "styles": {
+    "home.hero": "css/home-hero.css",
+    "product.card": "css/product-card.css"
+  }
+}
