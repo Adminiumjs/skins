@@ -1,4 +1,19 @@
 {
   "schemaVersion": 1,
-  "releases": []
+  "releases": [
+    {
+      "name": "@adminiumjs/add-on-skin-ecommerce-shop-tidepool",
+      "key": "skin-ecommerce-shop-tidepool",
+      "version": "1.0.0",
+      "integrity": "sha512-YolVKfOevlaz9xmVZGUPluqVB4qIPbJK7p4T1FCAXCkE5BLognpajkxTL4jnq7wWH2n/g1appgYUqF67feSb2A==",
+      "fileCount": 7,
+      "publishedAt": "2026-12-29T12:56:05.000Z",
+      "shots": [
+        "https://skin-shots.adminium.dev/skins/skin-ecommerce-shop-tidepool/1.0.0/home-desktop-dark.png",
+        "https://skin-shots.adminium.dev/skins/skin-ecommerce-shop-tidepool/1.0.0/home-desktop-light.png",
+        "https://skin-shots.adminium.dev/skins/skin-ecommerce-shop-tidepool/1.0.0/home-phone-dark.png",
+        "https://skin-shots.adminium.dev/skins/skin-ecommerce-shop-tidepool/1.0.0/home-phone-light.png"
+      ]
+    }
+  ]
 }
