@@ -3,7 +3,8 @@
 //
 //  1. its files pass the catalog shape check (the same reader as the site's upload);
 //  2. scripts/lib/release.mjs makes the release: manifest.json and package.json generated, N8's
-//     defaultLanguage applied, the next version, a deterministic tar.gz;
+//     defaultLanguage applied, the next version, a deterministic tar.gz; the pinned engine must accept
+//     its manifest as it would at an install;
 //  3. every package is built before anything is uploaded (a released version is immutable), the
 //     floor is checked against the newest released engine, then each is uploaded to
 //     downloads.adminium.dev/add-ons/<key>/<key>-<version>.tgz and read back (scripts/lib/r2.mjs);
@@ -12,14 +13,16 @@
 //  5. RELEASES.json gains one row each, `shots` included; the workflow commits it. The site's
 //     release sync reads it (once the repository is a row of mkt.release_sources).
 //
-//   node scripts/publish.mjs --before <sha> --after <sha> [--dry-run]
+//   node scripts/publish.mjs --before <sha> --after <sha> [--again <app>/<slug>] [--dry-run]
+//
+// --again publishes a folder nobody changed as its next version, for a release that came out wrong.
 import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { parseArgs } from 'node:util';
 import { pathToFileURL } from 'node:url';
 
-import { readFolder } from './lib/halves.mjs';
+import { manifestProblem, readFolder } from './lib/halves.mjs';
 import { publishedAtOf } from './lib/ledger-row.mjs';
 import { readLock } from './lib/lock.mjs';
 import { assertMinimumReleased, newestAdminium, publishObject, r2ConfigFromEnv } from './lib/r2.mjs';
@@ -48,13 +51,16 @@ export function foldersToPublish({ changed, present, ledger }) {
     .sort((a, b) => `${a.app}/${a.slug}`.localeCompare(`${b.app}/${b.slug}`));
 }
 
-export async function build({ folders, root = '.', ledger, lock }) {
+export async function build({ folders, root = '.', ledger, lock, problemOf = manifestProblem }) {
   const releases = [];
   for (const { app, slug } of folders) {
     const files = readFolder(join(root, 'skins', app, slug));
     const shape = await checkPackage(repack(files));
     if (!shape.ok) throw new Error(`skins/${app}/${slug} fails the catalog shape check: ${shape.problem}`);
-    releases.push(buildRelease({ app, slug, files, version: nextVersion(ledger, keyOf(app, slug)), lock }));
+    const release = buildRelease({ app, slug, files, version: nextVersion(ledger, keyOf(app, slug)), lock });
+    const problem = await problemOf(release.manifest);
+    if (problem !== '') throw new Error(`${release.key} ${release.version} could not be installed: ${problem}`);
+    releases.push(release);
   }
   return releases;
 }
@@ -80,7 +86,7 @@ export async function listingShots(release, { work, lock, cfg, reviewImpl = revi
 }
 
 export async function main(argv = process.argv.slice(2), env = process.env) {
-  const { values } = parseArgs({ args: argv, options: { before: { type: 'string' }, after: { type: 'string' }, 'dry-run': { type: 'boolean' } } });
+  const { values } = parseArgs({ args: argv, options: { before: { type: 'string' }, after: { type: 'string' }, again: { type: 'string' }, 'dry-run': { type: 'boolean' } } });
   const sha = (v) => (v !== undefined && /^[0-9a-f]{40}$/.test(v) ? v : undefined);
   const after = sha(values.after) ?? execFileSync('git', ['rev-parse', 'HEAD'], { encoding: 'utf8' }).trim();
   const before = sha(values.before);
@@ -88,6 +94,11 @@ export async function main(argv = process.argv.slice(2), env = process.env) {
   const lock = readLock('skins.lock.json');
   const changed = before === undefined || /^0+$/.test(before) ? [] : execFileSync('git', ['diff', '--name-only', before, after, '--', 'skins/'], { encoding: 'utf8' }).split('\n').filter(Boolean);
   const present = execFileSync('git', ['ls-tree', '-r', '--name-only', after, '--', 'skins/'], { encoding: 'utf8' }).split('\n').filter(Boolean);
+  if (values.again) {
+    const path = `skins/${values.again}/skin.json`;
+    if (!present.includes(path)) throw new Error(`there is no ${path}`);
+    changed.push(path);
+  }
   const folders = foldersToPublish({ changed, present, ledger });
   if (folders.length === 0) return console.log('· no skin folder to publish');
   const releases = await build({ folders, ledger, lock });

@@ -6,7 +6,7 @@
 //   version    the newest ledger version's patch + 1, or 1.0.0 (adminium-website accept --update
 //              names the same number for the author's update note)
 //   publisher  adminium (Q4 A); the description says "by <credit>"
-//   attaches   the app, from the version the lock checks skins against
+//   attaches   the app, with no range: Adminium refuses a skin that names one (its contract says what it fits)
 //   floor      the engine the lock checks with, without a pre-release tail
 import { repack, sha512Of } from './skin-package.mjs';
 import { creditOf, withDefaultLanguage } from './skin.mjs';
@@ -57,7 +57,7 @@ export function buildRelease({ app, slug, files, version, lock }) {
     categories: ['skin'],
     compatibility: { minAdminiumVersion: floor },
     addOn: {
-      attaches: [{ app, range: `>=${pin.version}` }],
+      attaches: [{ app }],
       connect: { kind: 'none' },
       skin: { of: { app, contract: skin.of.contract }, data: 'skin.json', assets },
     },

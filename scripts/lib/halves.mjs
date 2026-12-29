@@ -9,12 +9,21 @@
 import { execFile } from 'node:child_process';
 import { readdirSync, readFileSync } from 'node:fs';
 import { dirname, join, relative, resolve } from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 
 import { brokenHalf, jsonTail } from './report.mjs';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..');
 export const ENGINE = join(ROOT, 'engine/node_modules/@adminiumjs/adminium/dist/cli/index.js');
+const MANIFEST = join(ROOT, 'engine/node_modules/@adminiumjs/adminium/node_modules/@adminium/manifest/dist/index.js');
+
+/** What the pinned engine itself says against a manifest when somebody installs the package: '' when nothing. */
+export async function manifestProblem(manifest) {
+  const { validateManifest } = await import(pathToFileURL(MANIFEST).href);
+  const said = validateManifest(manifest);
+  return said.ok ? '' : said.issues.map((i) => `${i.path}: ${i.message}`).join('; ');
+}
+
 export const OFFLINE = join(ROOT, 'scripts/offline.sh');
 const HALF_TIMEOUT_MS = 10 * 60_000;
 const KEPT_ENV = ['PATH', 'HOME', 'LANG', 'TMPDIR', 'RUNNER_TEMP', 'PLAYWRIGHT_BROWSERS_PATH', 'CI'];

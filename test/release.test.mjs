@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 
+import { manifestProblem } from '../scripts/lib/halves.mjs';
 import { buildRelease, keyOf, nextVersion, withRow } from '../scripts/lib/release.mjs';
 import { checkPackage, readEntries } from '../scripts/lib/skin-package.mjs';
 import { creditOf, withDefaultLanguage } from '../scripts/lib/skin.mjs';
@@ -36,7 +37,7 @@ test('a release: generated manifest and package.json, N8 applied, packed the sam
   assert.deepEqual(r.manifest.publisher, { id: 'adminium', name: 'Adminium' });
   assert.equal(r.manifest.description.fallback, 'Harbour, a look for clients by Ada Lovelace.');
   assert.equal(r.manifest.compatibility.minAdminiumVersion, lock.engine.version.replace(/-.*$/, ''));
-  assert.deepEqual(r.manifest.addOn.attaches, [{ app: 'clients', range: `>=${lock.apps.clients.version}` }]);
+  assert.deepEqual(r.manifest.addOn.attaches, [{ app: 'clients' }]);
   assert.deepEqual(r.manifest.addOn.skin, { of: { app: 'clients', contract: '1.0' }, data: 'skin.json', assets: ['AUTHORS.txt', 'styles/skin.css'] });
   assert.deepEqual(r.packageJson, { name: '@adminiumjs/add-on-skin-clients-harbour', version: '1.0.0', description: r.manifest.description.fallback, license: 'MIT', private: true });
   assert.equal(JSON.parse(r.files.get('skin.json')).defaultLanguage, 'en');
@@ -66,4 +67,11 @@ test('the ledger gains one row, never the same version twice', () => {
   const next = withRow({ schemaVersion: 1, releases: [] }, r, '2026-12-07T00:00:00.000Z', { shots: ['https://s.example/a.png'] });
   assert.deepEqual(next.releases[0], { name: '@adminiumjs/add-on-skin-clients-harbour', key: 'skin-clients-harbour', version: '1.0.0', integrity: r.integrity, fileCount: 5, publishedAt: '2026-12-07T00:00:00.000Z', shots: ['https://s.example/a.png'] });
   assert.throws(() => withRow(next, r, 'x'), /in the ledger already/);
+});
+
+test('the pinned engine accepts the manifest a release carries, and says what it refuses', async () => {
+  const { manifest } = buildRelease({ app: 'clients', slug: 'harbour', files: skinFiles(), version: '1.0.0', lock });
+  assert.equal(await manifestProblem(manifest), '');
+  manifest.addOn.attaches[0].range = '>=0.1.0';
+  assert.match(await manifestProblem(manifest), /addOn\.attaches: a skin names no range/);
 });

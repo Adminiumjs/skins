@@ -20,4 +20,5 @@ jobs:
         with:
           node-version-file: .node-version
       - run: node scripts/verify-lock.mjs
+      - run: npm ci --prefix engine --ignore-scripts --no-audit --no-fund
       - run: npm test
