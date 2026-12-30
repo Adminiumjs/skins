@@ -3,9 +3,9 @@
   "note": "What the check runs on: the engine (engine/package-lock.json pins every npm package by sha512; the commit is the release tag's) and each app's released package by its sha512 from the marketplace. Refresh with: node scripts/update-lock.mjs",
   "engine": {
     "package": "@adminiumjs/adminium",
-    "version": "0.4.24",
-    "commit": "93bb3b179411b3bfd8a9d21b112a4ca0ceeb5bbf",
-    "integrity": "sha512-Elw6Na61dZz5Fq1Wt4l0tzko0erRTMAxWscWVdKyrP/vaDozmRb5F2EPHmK1n8Un7Kbt7o5HAx9YO/xHXnYKLg=="
+    "version": "0.4.27",
+    "commit": "c26f00cb7fe4e467a23e18ada87e2f3b4c14fc76",
+    "integrity": "sha512-Cet9hDNGPQs0ho+jUaP5Cke7LWgvFIwv+UJGzpArLeFGvr1OVDFjEdT7HCzFwhj+BmlBYtgBBlWC2F+P6t03gQ=="
   },
   "apps": {
     "maker": {
@@ -40,9 +40,9 @@
       ]
     },
     "bookings": {
-      "version": "0.2.19",
-      "integrity": "sha512-C4IdIXABPM74AbW47Pb8lL/R/SxuBbxuHXiUN0gTdLuu8IP5wT4o2a4pScPYMGqH+40lY7J6JJT8WI0xGjk5+A==",
-      "url": "https://downloads.adminium.dev/apps/bookings/bookings-0.2.19.tgz",
+      "version": "0.2.20",
+      "integrity": "sha512-JmKQYYHeyLyouSzNmvB2UNDqQgYKhD0dvxmhguPPwEjpd817w3Uzmfit2+EV4M1tVSKVoD1N6Fjo51md73cPpQ==",
+      "url": "https://downloads.adminium.dev/apps/bookings/bookings-0.2.20.tgz",
       "requires": [],
       "paths": [
         ""
@@ -58,9 +58,9 @@
       ]
     },
     "hotel": {
-      "version": "0.3.14",
-      "integrity": "sha512-96kAxUBmYRIMf1U7KJSP4Zd65ex8pafmksxTBAcknJAT3lAwAvmb0kLP7VfgxnZ/zgAwnUIXPNYElNvq88XOsA==",
-      "url": "https://downloads.adminium.dev/apps/hotel/hotel-0.3.14.tgz",
+      "version": "0.3.16",
+      "integrity": "sha512-Nf4H0lFhh1YDeyHbmuodtZeqBdU+RaKYBMeJkdHrSLD7E+Zaw2xvYVUGLP6QLmDkkWTuqRS7KPWYy2j35Qtbuw==",
+      "url": "https://downloads.adminium.dev/apps/hotel/hotel-0.3.16.tgz",
       "requires": [],
       "paths": [
         ""
@@ -96,9 +96,9 @@
       ]
     },
     "pos": {
-      "version": "0.3.13",
-      "integrity": "sha512-7rDUrzgFHM4YCTlkrO/X4u3nr+g9uzfLv5Gtj0aMnwAOrXFbDVVAFezgVtrHr0nXSRSxuGc8ysqDMINsXYPNsA==",
-      "url": "https://downloads.adminium.dev/apps/pos/pos-0.3.13.tgz",
+      "version": "0.3.15",
+      "integrity": "sha512-ks+4zOv3BuX5jbK9rLecphc6XlWYIYohMGa5H7tNDukpl/efaAS8Lc9J06F2D1aWWlCnjjb/MLAwiGFO+MRgDQ==",
+      "url": "https://downloads.adminium.dev/apps/pos/pos-0.3.15.tgz",
       "requires": [],
       "paths": [
         ""
@@ -116,14 +116,14 @@
   },
   "addOns": {
     "customiser": {
-      "version": "1.0.64",
-      "integrity": "sha512-Kc3Trc5pyDC0kmR+AQa1E6585j/tuDcK9ACCizqmgz0XylWvuO1dUhkoRNOjpZlgJo07LLrJa5JBlXR7+tWSfA==",
-      "url": "https://downloads.adminium.dev/add-ons/customiser/customiser-1.0.64.tgz"
+      "version": "1.0.67",
+      "integrity": "sha512-EKjLOCPW9oIigsNXf5TGEz4XQFu1msLn4izYvjWUnMgocMe9fexN1z+UrlsKrwi0OrczE7SMZs4WEiBe/eRVeA==",
+      "url": "https://downloads.adminium.dev/add-ons/customiser/customiser-1.0.67.tgz"
     },
     "invoices": {
-      "version": "1.0.64",
-      "integrity": "sha512-8F5J02mcvwIYyj04HkDv42/3kNLR+jHrz2jCG4yK9sD4v/Mq6DQwvMuq733IfLqKse8lV7hu3HwHhHb5Zq3btg==",
-      "url": "https://downloads.adminium.dev/add-ons/invoices/invoices-1.0.64.tgz"
+      "version": "1.0.67",
+      "integrity": "sha512-i/AQb22w8v9doLLo+NDzU5IVZD+LzvxnJnwMIjTwWeAsox7bYg1mx7GOqRz6CzVxKZRaIPxIa3vKbSGt45WeMQ==",
+      "url": "https://downloads.adminium.dev/add-ons/invoices/invoices-1.0.67.tgz"
     }
   }
 }
