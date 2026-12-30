@@ -28,6 +28,20 @@
         "https://skin-shots.adminium.dev/skins/skin-ecommerce-shop-tidepool/1.0.1/home-phone-dark.png",
         "https://skin-shots.adminium.dev/skins/skin-ecommerce-shop-tidepool/1.0.1/home-phone-light.png"
       ]
+    },
+    {
+      "name": "@adminiumjs/add-on-skin-ecommerce-shop-tidepool",
+      "key": "skin-ecommerce-shop-tidepool",
+      "version": "1.0.2",
+      "integrity": "sha512-A7C2MjroqCpGQjz812RWf/qOwuTRmgH1E/k+CjKxLnlrBssG8xipIMbp/Vjj1ELc2zd+Co9QDskgGDjWgTCG5A==",
+      "fileCount": 7,
+      "publishedAt": "2026-12-30T14:19:25.000Z",
+      "shots": [
+        "https://skin-shots.adminium.dev/skins/skin-ecommerce-shop-tidepool/1.0.2/home-desktop-dark.png",
+        "https://skin-shots.adminium.dev/skins/skin-ecommerce-shop-tidepool/1.0.2/home-desktop-light.png",
+        "https://skin-shots.adminium.dev/skins/skin-ecommerce-shop-tidepool/1.0.2/home-phone-dark.png",
+        "https://skin-shots.adminium.dev/skins/skin-ecommerce-shop-tidepool/1.0.2/home-phone-light.png"
+      ]
     }
   ]
 }
