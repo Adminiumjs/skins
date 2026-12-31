@@ -1,4 +1,4 @@
-.hb-foot { display: flex; flex-direction: column; gap: 2rem; padding-block: 3rem 2rem; padding-inline: max(clamp(16px, 4cqi, 48px), calc(50cqi - 672px)); background: var(--surface-3); color: var(--fg); border-block-start: 3px double var(--border-strong); font-family: var(--font-text); }
+.hb-foot { display: flex; flex-direction: column; gap: 2rem; padding-block: 3rem 2rem; padding-inline: max(clamp(16px, 3.4cqi, 48px), calc(50cqi - 672px)); background: var(--surface-3); color: var(--fg); border-block-start: 3px double var(--border-strong); font-family: var(--font-text); }
 .hb-foot-top { display: grid; grid-template-columns: minmax(0, 1.6fr) repeat(4, minmax(0, 1fr)); align-items: start; gap: 2rem; }
 .hb-foot-plate-col { min-inline-size: 0; display: flex; flex-direction: column; gap: 1rem; }
 .hb-plate { display: flex; flex-direction: column; align-items: flex-start; gap: 0.5rem; padding: 1.25rem; border: 3px double var(--border-strong); border-radius: var(--radius-card); background: var(--surface-3); color: var(--fg); font-style: normal; }

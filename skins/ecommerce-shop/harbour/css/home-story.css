@@ -1,4 +1,4 @@
-.hb-story { display: flex; flex-wrap: wrap; align-items: stretch; gap: 2rem; padding-block: 2.5rem; padding-inline: max(clamp(16px, 4cqi, 48px), calc(50cqi - 672px)); color: var(--fg); font-family: var(--font-text); }
+.hb-story { display: flex; flex-wrap: wrap; align-items: stretch; gap: 2rem; padding-block: 2.5rem; padding-inline: max(clamp(16px, 3.4cqi, 48px), calc(50cqi - 672px)); color: var(--fg); font-family: var(--font-text); }
 .hb-story-page { flex: 1 1 24rem; min-inline-size: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 1.1rem; padding: 2rem; background: var(--surface-2); border: 3px double var(--border-strong); border-radius: var(--radius-card); color: var(--fg); }
 .hb-sec-title { margin: 0; padding-block-end: 0.3rem; border-block-end: 2px solid var(--accent); font-family: var(--font-heading); font-weight: 700; font-size: 34px; line-height: 1.1; text-transform: uppercase; color: var(--fg); }
 .hb-story-text { margin: 0; max-inline-size: 42rem; font-size: 16.5px; line-height: 1.7; color: var(--fg); }

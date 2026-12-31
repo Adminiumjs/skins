@@ -1,4 +1,4 @@
-.ft{background-color:var(--bg);color:var(--fg);border-block-start:1px solid var(--border-strong);padding-inline:clamp(16px, 4cqi, 48px)}
+.ft{background-color:var(--bg);color:var(--fg);border-block-start:1px solid var(--border-strong);padding-inline:clamp(16px, 3.4cqi, 48px)}
 .mark{max-inline-size:1344px;margin-inline:auto;padding-block-start:28px;border-block-end:1px solid var(--border-strong)}
 .word{margin:0;font-family:var(--font-display);font-weight:800;font-size:clamp(64px, 18cqi, 232px);line-height:.82;text-transform:uppercase;letter-spacing:.005em;color:var(--fg);overflow-wrap:anywhere}
 .grid{display:grid;grid-template-columns:minmax(0, 1.5fr) repeat(3, minmax(0, 1fr));gap:28px 40px;max-inline-size:1344px;margin-inline:auto;padding-block:40px}
