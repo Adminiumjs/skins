@@ -1,0 +1,11 @@
+.sec{margin-block-start:56px;background-color:var(--accent-2);color:var(--accent-2-fg);border-block:1px solid var(--border-strong)}
+.ticker{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;margin:0;padding-block:16px;padding-inline:16px;list-style-type:none}
+.it{display:inline-flex;align-items:center;gap:10px}
+.ic{inline-size:18px;block-size:18px;color:var(--accent-2-fg)}
+.lab{color:var(--accent-2-fg);font-weight:700;font-size:14px;line-height:1.3;text-transform:uppercase;letter-spacing:.08em}
+.it::after{content:"";flex:none;inline-size:6px;block-size:6px;margin-inline-start:8px;background-color:var(--accent-2-fg);color:var(--accent-2)}
+.it:last-child::after{display:none}
+@container shop (max-width: 899px){
+.sec{margin-block-start:32px}
+.it::after{display:none}
+}

@@ -1,0 +1,920 @@
+{
+  "kit": "1.2",
+  "of": {
+    "app": "maker",
+    "contract": "1.2"
+  },
+  "name": "Pinboard",
+  "defaultLanguage": "en",
+  "tokens": {
+    "light": {
+      "--bg": "#d8bd94",
+      "--surface": "#fbf7ee",
+      "--surface-2": "#f6eab8",
+      "--surface-3": "#ece0c6",
+      "--border": "#d7c7a6",
+      "--border-strong": "#9d8461",
+      "--border-control": "#6b5841",
+      "--fg": "#26231f",
+      "--fg-muted": "#3f3a33",
+      "--fg-subtle": "#4a443b",
+      "--accent": "#0b4c4c",
+      "--accent-fg": "#fbf7ee",
+      "--accent-2": "#d6a12c",
+      "--accent-2-fg": "#1c1507",
+      "--pos": "#1a5735",
+      "--warn": "#6b3f00",
+      "--danger": "#8f2418",
+      "--info": "#1b4a80",
+      "--shadow-color": "rgba(70, 45, 15, .20)",
+      "--radius-card": "2px",
+      "--radius-control": "6px",
+      "--radius-chip": "4px",
+      "--radius-pill": "999px",
+      "--radius-block": "2px",
+      "--shadow": "0 1px 0 var(--shadow-color), 0 6px 14px var(--shadow-color)",
+      "--shadow-md": "0 1px 0 var(--shadow-color), 0 8px 18px var(--shadow-color)",
+      "--shadow-lg": "0 1px 0 var(--shadow-color), 0 14px 30px var(--shadow-color)",
+      "--font-display": "'Kalam', 'Reem Kufi', sans-serif",
+      "--font-heading": "'Kalam', 'Reem Kufi', sans-serif",
+      "--font-text": "'Outfit', 'Reem Kufi', system-ui, sans-serif",
+      "--font-mono": "'JetBrains Mono', ui-monospace, monospace"
+    },
+    "dark": {
+      "--bg": "#18120d",
+      "--surface": "#322a21",
+      "--surface-2": "#3a3223",
+      "--surface-3": "#221b15",
+      "--border": "#3e352b",
+      "--border-strong": "#5b4e3f",
+      "--border-control": "#958673",
+      "--fg": "#f2eadb",
+      "--fg-muted": "#d3c8b6",
+      "--fg-subtle": "#bbae99",
+      "--accent": "#64c4c0",
+      "--accent-fg": "#0f1414",
+      "--accent-2": "#e0b54c",
+      "--accent-2-fg": "#1a1406",
+      "--pos": "#7dc99c",
+      "--warn": "#e8b462",
+      "--danger": "#ff9888",
+      "--info": "#96bff0",
+      "--shadow-color": "rgba(0, 0, 0, .55)"
+    }
+  },
+  "faces": [
+    {
+      "family": "Kalam",
+      "file": "fonts/kalam-latin-700.woff2",
+      "weight": "700",
+      "unicodeRange": "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD"
+    },
+    {
+      "family": "Kalam",
+      "file": "fonts/kalam-latin-ext-700.woff2",
+      "weight": "700",
+      "unicodeRange": "U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF"
+    },
+    {
+      "family": "Outfit",
+      "file": "fonts/outfit-latin-wght.woff2",
+      "weight": "400 700",
+      "unicodeRange": "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD"
+    },
+    {
+      "family": "Outfit",
+      "file": "fonts/outfit-latin-ext-wght.woff2",
+      "weight": "400 700",
+      "unicodeRange": "U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF"
+    },
+    {
+      "family": "Reem Kufi",
+      "file": "fonts/reem-kufi-arabic-wght.woff2",
+      "weight": "400 700",
+      "unicodeRange": "U+0600-06FF, U+0750-077F, U+0870-088E, U+0890-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC"
+    }
+  ],
+  "words": {
+    "en": {
+      "madeToOrder": "Pinned and made to order",
+      "yours": "Make it yours",
+      "featuredTitle": "On the board",
+      "benefitsTitle": "Notes from the bench",
+      "storyTitle": "A letter from the studio",
+      "readMore": "Read the whole letter",
+      "categoriesTitle": "Sorted by kind"
+    },
+    "de": {
+      "madeToOrder": "Angepinnt und auf Bestellung gefertigt",
+      "yours": "Persönlich gestalten",
+      "featuredTitle": "Am Brett",
+      "benefitsTitle": "Notizen von der Werkbank",
+      "storyTitle": "Ein Brief aus dem Atelier",
+      "readMore": "Den ganzen Brief lesen",
+      "categoriesTitle": "Nach Art sortiert"
+    },
+    "fr": {
+      "madeToOrder": "Épinglé et fait sur commande",
+      "yours": "Personnalisez-le",
+      "featuredTitle": "Sur le tableau",
+      "benefitsTitle": "Notes de l'établi",
+      "storyTitle": "Une lettre de l'atelier",
+      "readMore": "Lire toute la lettre",
+      "categoriesTitle": "Classé par type"
+    },
+    "cs": {
+      "madeToOrder": "Připíchnuto a vyrobeno na zakázku",
+      "yours": "Přizpůsobte si ji",
+      "featuredTitle": "Na nástěnce",
+      "benefitsTitle": "Poznámky z ponku",
+      "storyTitle": "Dopis z dílny",
+      "readMore": "Přečíst celý dopis",
+      "categoriesTitle": "Podle druhu"
+    },
+    "da": {
+      "madeToOrder": "Sat op og lavet på bestilling",
+      "yours": "Gør den til din",
+      "featuredTitle": "På tavlen",
+      "benefitsTitle": "Noter fra arbejdsbænken",
+      "storyTitle": "Et brev fra værkstedet",
+      "readMore": "Læs hele brevet",
+      "categoriesTitle": "Sorteret efter slags"
+    },
+    "ar": {
+      "madeToOrder": "مثبّت على اللوح ويُصنع حسب الطلب",
+      "yours": "خصّصها",
+      "featuredTitle": "على اللوح",
+      "benefitsTitle": "ملاحظات من طاولة العمل",
+      "storyTitle": "رسالة من المشغل",
+      "readMore": "اقرأ الرسالة كاملة",
+      "categoriesTitle": "مرتّبة حسب النوع"
+    },
+    "zh-CN": {
+      "madeToOrder": "钉在板上，按订单制作",
+      "yours": "专属定制",
+      "featuredTitle": "板上精选",
+      "benefitsTitle": "工作台便签",
+      "storyTitle": "工作室来信",
+      "readMore": "阅读全文",
+      "categoriesTitle": "按类别"
+    },
+    "zh-TW": {
+      "madeToOrder": "釘在板上，按訂單製作",
+      "yours": "專屬訂製",
+      "featuredTitle": "板上精選",
+      "benefitsTitle": "工作台便箋",
+      "storyTitle": "工作室來信",
+      "readMore": "閱讀全文",
+      "categoriesTitle": "按類別"
+    }
+  },
+  "slots": {
+    "header": {
+      "t": "stack",
+      "tag": "header",
+      "cls": "wrap",
+      "c": [
+        {
+          "t": "row",
+          "cls": "bar",
+          "c": [
+            {
+              "t": "link",
+              "to": "shop",
+              "cls": "brand",
+              "label": "{brand.name}{t.home}",
+              "c": [
+                {
+                  "t": "image",
+                  "when": "brand.logo",
+                  "cls": "logo",
+                  "src": "{brand.logo}",
+                  "alt": ""
+                },
+                {
+                  "t": "stack",
+                  "when": "!brand.logo",
+                  "cls": "words",
+                  "c": [
+                    {
+                      "t": "text",
+                      "inline": true,
+                      "cls": "name",
+                      "text": "{brand.name}"
+                    },
+                    {
+                      "t": "text",
+                      "inline": true,
+                      "cls": "tag",
+                      "text": "{brand.tagline}",
+                      "when": "brand.tagline"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "t": "stack",
+              "cls": "navwrap",
+              "c": [
+                {
+                  "t": "host",
+                  "name": "nav"
+                }
+              ]
+            },
+            {
+              "t": "row",
+              "cls": "pages",
+              "each": "pages",
+              "item": {
+                "t": "link",
+                "to": "{item.to}",
+                "cls": "pg",
+                "text": "{item.label}"
+              }
+            },
+            {
+              "t": "host",
+              "name": "search",
+              "area": "search"
+            },
+            {
+              "t": "row",
+              "cls": "tools",
+              "c": [
+                {
+                  "t": "host",
+                  "name": "theme"
+                },
+                {
+                  "t": "host",
+                  "name": "basket"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "announcement": {
+      "t": "row",
+      "tag": "aside",
+      "cls": "ann",
+      "label": "{t.label}",
+      "c": [
+        {
+          "t": "text",
+          "inline": true,
+          "cls": "tx",
+          "text": "{text}"
+        },
+        {
+          "t": "link",
+          "when": "link",
+          "to": "{link.to}",
+          "cls": "lnk",
+          "text": "{link.label}"
+        }
+      ]
+    },
+    "home.hero": {
+      "t": "row",
+      "tag": "section",
+      "cls": "hero",
+      "label": "{title}",
+      "c": [
+        {
+          "t": "stack",
+          "cls": "panel",
+          "c": [
+            {
+              "t": "heading",
+              "level": 1,
+              "cls": "h",
+              "text": "{title}"
+            },
+            {
+              "t": "text",
+              "cls": "sub",
+              "text": "{sub}",
+              "when": "sub"
+            },
+            {
+              "t": "row",
+              "cls": "acts",
+              "c": [
+                {
+                  "t": "link",
+                  "to": "{cta.to}",
+                  "cls": "btn",
+                  "text": "{cta.label}"
+                },
+                {
+                  "t": "row",
+                  "when": "figure",
+                  "cls": "fig",
+                  "c": [
+                    {
+                      "t": "text",
+                      "inline": true,
+                      "cls": "fv",
+                      "parts": [
+                        {
+                          "text": "{figure.value}",
+                          "mono": true
+                        }
+                      ]
+                    },
+                    {
+                      "t": "text",
+                      "inline": true,
+                      "cls": "fu",
+                      "text": "{figure.unit}",
+                      "when": "figure.unit"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "t": "stack",
+          "when": "picture",
+          "cls": "art",
+          "c": [
+            {
+              "t": "image",
+              "when": "picture",
+              "cls": "pic",
+              "src": "{picture}"
+            }
+          ]
+        }
+      ]
+    },
+    "home.featured": {
+      "t": "stack",
+      "tag": "section",
+      "cls": "feat",
+      "label": "{w.featuredTitle}",
+      "c": [
+        {
+          "t": "row",
+          "cls": "head",
+          "c": [
+            {
+              "t": "heading",
+              "level": 2,
+              "cls": "h",
+              "text": "{w.featuredTitle}"
+            },
+            {
+              "t": "link",
+              "to": "{seeAll.to}",
+              "cls": "all",
+              "text": "{t.seeAll}"
+            }
+          ]
+        },
+        {
+          "t": "grid",
+          "cls": "list",
+          "each": "items",
+          "item": "@product.card"
+        }
+      ]
+    },
+    "home.benefits": {
+      "t": "stack",
+      "tag": "section",
+      "cls": "ben",
+      "label": "{w.benefitsTitle}",
+      "c": [
+        {
+          "t": "heading",
+          "level": 2,
+          "cls": "h",
+          "text": "{w.benefitsTitle}"
+        },
+        {
+          "t": "grid",
+          "tag": "ul",
+          "cls": "list",
+          "each": "items",
+          "item": {
+            "t": "stack",
+            "tag": "li",
+            "cls": "it",
+            "c": [
+              {
+                "t": "row",
+                "when": "item.figure",
+                "cls": "fig",
+                "c": [
+                  {
+                    "t": "text",
+                    "inline": true,
+                    "cls": "fv",
+                    "parts": [
+                      {
+                        "text": "{item.figure.value}",
+                        "mono": true
+                      }
+                    ]
+                  },
+                  {
+                    "t": "text",
+                    "inline": true,
+                    "cls": "fu",
+                    "text": "{item.figure.unit}",
+                    "when": "item.figure.unit"
+                  }
+                ]
+              },
+              {
+                "t": "heading",
+                "level": 3,
+                "cls": "lab",
+                "text": "{item.label}"
+              },
+              {
+                "t": "text",
+                "cls": "tx",
+                "text": "{item.text}"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "home.story": {
+      "t": "row",
+      "tag": "section",
+      "cls": "story",
+      "label": "{title}",
+      "c": [
+        {
+          "t": "stack",
+          "when": "picture",
+          "cls": "frame",
+          "c": [
+            {
+              "t": "image",
+              "when": "picture",
+              "cls": "pic",
+              "src": "{picture}"
+            }
+          ]
+        },
+        {
+          "t": "stack",
+          "cls": "txt",
+          "c": [
+            {
+              "t": "text",
+              "cls": "kick",
+              "text": "{w.storyTitle}"
+            },
+            {
+              "t": "heading",
+              "level": 2,
+              "cls": "h",
+              "text": "{title}"
+            },
+            {
+              "t": "text",
+              "cls": "p",
+              "text": "{text}"
+            },
+            {
+              "t": "link",
+              "to": "{more.to}",
+              "cls": "more",
+              "text": "{w.readMore}"
+            },
+            {
+              "t": "stack",
+              "cls": "lines",
+              "c": []
+            }
+          ]
+        }
+      ]
+    },
+    "home.categories": {
+      "t": "stack",
+      "tag": "section",
+      "cls": "cats",
+      "label": "{w.categoriesTitle}",
+      "c": [
+        {
+          "t": "heading",
+          "level": 2,
+          "cls": "h",
+          "text": "{w.categoriesTitle}"
+        },
+        {
+          "t": "row",
+          "tag": "ul",
+          "cls": "list",
+          "each": "items",
+          "item": {
+            "t": "stack",
+            "tag": "li",
+            "c": [
+              {
+                "t": "link",
+                "to": "{item.to}",
+                "cls": "tab",
+                "c": [
+                  {
+                    "t": "text",
+                    "inline": true,
+                    "cls": "nm",
+                    "text": "{item.name}"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "product.card": {
+      "t": "link",
+      "to": "{item.to}",
+      "cls": "card",
+      "c": [
+        {
+          "t": "stack",
+          "cls": "top",
+          "c": [
+            {
+              "t": "image",
+              "when": "item.picture",
+              "cls": "pic",
+              "src": "{item.picture}"
+            },
+            {
+              "t": "stack",
+              "when": "!item.picture",
+              "cls": "ico",
+              "c": [
+                {
+                  "t": "icon",
+                  "cls": "ic",
+                  "name": "{item.icon}"
+                }
+              ]
+            },
+            {
+              "t": "text",
+              "inline": true,
+              "cls": "yours",
+              "text": "{w.yours}",
+              "when": "item.yours"
+            }
+          ]
+        },
+        {
+          "t": "stack",
+          "cls": "body",
+          "c": [
+            {
+              "t": "heading",
+              "level": 3,
+              "cls": "nm",
+              "text": "{item.name}"
+            },
+            {
+              "t": "text",
+              "cls": "made",
+              "text": "{item.made}"
+            },
+            {
+              "t": "row",
+              "cls": "price",
+              "c": [
+                {
+                  "t": "text",
+                  "inline": true,
+                  "cls": "pv",
+                  "parts": [
+                    {
+                      "text": "{item.price}",
+                      "mono": true
+                    }
+                  ]
+                },
+                {
+                  "t": "text",
+                  "inline": true,
+                  "when": "item.size",
+                  "cls": "size",
+                  "parts": [
+                    {
+                      "text": "{item.size}",
+                      "mono": true
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "t": "row",
+              "cls": "lead",
+              "c": [
+                {
+                  "t": "text",
+                  "inline": true,
+                  "cls": "mto",
+                  "text": "{w.madeToOrder}"
+                },
+                {
+                  "t": "text",
+                  "inline": true,
+                  "cls": "ld",
+                  "text": "{item.lead}"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "page.text": {
+      "t": "stack",
+      "tag": "article",
+      "cls": "pg",
+      "label": "{title}",
+      "c": [
+        {
+          "t": "stack",
+          "cls": "head",
+          "c": [
+            {
+              "t": "heading",
+              "level": 1,
+              "cls": "t",
+              "text": "{title}"
+            },
+            {
+              "t": "row",
+              "cls": "meta",
+              "c": [
+                {
+                  "t": "text",
+                  "inline": true,
+                  "when": "changed",
+                  "cls": "ch",
+                  "parts": [
+                    {
+                      "text": "{t.changed} "
+                    },
+                    {
+                      "text": "{changed}",
+                      "mono": true
+                    }
+                  ]
+                },
+                {
+                  "t": "host",
+                  "name": "print"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "t": "row",
+          "cls": "cols",
+          "c": [
+            {
+              "t": "stack",
+              "tag": "nav",
+              "cls": "toc",
+              "when": "toc",
+              "label": "{t.toc}",
+              "c": [
+                {
+                  "t": "text",
+                  "cls": "tk",
+                  "text": "{t.toc}"
+                },
+                {
+                  "t": "stack",
+                  "tag": "ol",
+                  "cls": "tl",
+                  "each": "sections",
+                  "as": "s",
+                  "item": {
+                    "t": "stack",
+                    "tag": "li",
+                    "c": [
+                      {
+                        "t": "link",
+                        "to": "{s.id}",
+                        "cls": "tlink",
+                        "c": [
+                          {
+                            "t": "text",
+                            "inline": true,
+                            "cls": "tn",
+                            "parts": [
+                              {
+                                "text": "{s.n}",
+                                "mono": true
+                              }
+                            ]
+                          },
+                          {
+                            "t": "text",
+                            "inline": true,
+                            "cls": "th",
+                            "text": "{s.heading}",
+                            "when": "s.heading"
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "t": "stack",
+              "cls": "body",
+              "each": "sections",
+              "as": "s",
+              "item": {
+                "t": "stack",
+                "tag": "section",
+                "cls": "sec",
+                "c": [
+                  {
+                    "t": "heading",
+                    "level": 2,
+                    "cls": "sh",
+                    "when": "s.heading",
+                    "id": "{s.id}",
+                    "text": "{s.heading}"
+                  },
+                  {
+                    "t": "text",
+                    "cls": "p",
+                    "text": "{s.paragraphs}"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "footer": {
+      "t": "stack",
+      "tag": "footer",
+      "cls": "ft",
+      "c": [
+        {
+          "t": "stack",
+          "cls": "rule",
+          "c": []
+        },
+        {
+          "t": "grid",
+          "cls": "in",
+          "c": [
+            {
+              "t": "stack",
+              "cls": "col",
+              "c": [
+                {
+                  "t": "image",
+                  "when": "brand.logo",
+                  "cls": "logo",
+                  "src": "{brand.logo}",
+                  "alt": "{brand.name}"
+                },
+                {
+                  "t": "text",
+                  "cls": "name",
+                  "text": "{brand.name}",
+                  "when": "!brand.logo"
+                },
+                {
+                  "t": "text",
+                  "cls": "line",
+                  "text": "{line}",
+                  "when": "line"
+                },
+                {
+                  "t": "stack",
+                  "tag": "address",
+                  "cls": "contact",
+                  "when": "contact",
+                  "each": "contact",
+                  "item": {
+                    "t": "text",
+                    "inline": true,
+                    "cls": "cl",
+                    "text": "{item}"
+                  }
+                }
+              ]
+            },
+            {
+              "t": "stack",
+              "tag": "nav",
+              "cls": "col",
+              "label": "{t.help}",
+              "c": [
+                {
+                  "t": "heading",
+                  "level": 2,
+                  "cls": "k",
+                  "text": "{t.help}"
+                },
+                {
+                  "t": "stack",
+                  "tag": "ul",
+                  "cls": "lst",
+                  "each": "help",
+                  "item": {
+                    "t": "stack",
+                    "tag": "li",
+                    "c": [
+                      {
+                        "t": "link",
+                        "to": "{item.to}",
+                        "cls": "a",
+                        "text": "{item.label}"
+                      }
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "t": "stack",
+              "cls": "col",
+              "c": [
+                {
+                  "t": "stack",
+                  "tag": "ul",
+                  "cls": "lst",
+                  "each": "pages",
+                  "item": {
+                    "t": "stack",
+                    "tag": "li",
+                    "c": [
+                      {
+                        "t": "link",
+                        "to": "{item.to}",
+                        "cls": "a",
+                        "text": "{item.label}"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "t": "stack",
+                  "tag": "ul",
+                  "cls": "lst",
+                  "when": "links",
+                  "each": "links",
+                  "item": {
+                    "t": "stack",
+                    "tag": "li",
+                    "c": [
+                      {
+                        "t": "link",
+                        "to": "{item.to}",
+                        "cls": "a",
+                        "text": "{item.label}"
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "styles": {
+    "header": "css/header.css",
+    "announcement": "css/announcement.css",
+    "home.hero": "css/home-hero.css",
+    "home.featured": "css/home-featured.css",
+    "home.benefits": "css/home-benefits.css",
+    "home.story": "css/home-story.css",
+    "home.categories": "css/home-categories.css",
+    "product.card": "css/product-card.css",
+    "page.text": "css/page-text.css",
+    "footer": "css/footer.css"
+  }
+}

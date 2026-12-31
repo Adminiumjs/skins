@@ -1,0 +1,11 @@
+.hb-ben { display: flex; flex-direction: column; align-items: flex-start; gap: 1.5rem; padding-block: 2.5rem; padding-inline: 0; color: var(--fg); font-family: var(--font-text); }
+.hb-sec-title { margin: 0; padding-block-end: 0.3rem; border-block-end: 2px solid var(--accent); font-family: var(--font-heading); font-weight: 700; font-size: 34px; line-height: 1.1; text-transform: uppercase; color: var(--fg); }
+.hb-ben-grid { align-self: stretch; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem; list-style: none; margin: 0; padding: 0; }
+.hb-ben-badge { display: flex; align-items: center; gap: 0.85rem; min-inline-size: 0; padding-block: 1.1rem; padding-inline: 1.25rem; border: 3px double var(--border-strong); border-radius: var(--radius-card); background: var(--surface); color: var(--fg); }
+.hb-ben-icon { flex: none; inline-size: 1.75rem; block-size: 1.75rem; color: var(--accent); }
+.hb-ben-label { font-size: 15px; line-height: 1.4; color: var(--fg); overflow-wrap: anywhere; }
+@container shop (max-width: 640px) {
+  .hb-ben { padding-block: 2rem; padding-inline: 0; gap: 1.1rem; }
+  .hb-sec-title { font-size: 26px; }
+  .hb-ben-grid { grid-template-columns: minmax(0, 1fr); gap: 0.75rem; }
+}

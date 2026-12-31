@@ -1,0 +1,12 @@
+.sec{display:flex;flex-direction:column;padding-block-start:56px}
+.head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-block-end:18px;padding-block-end:10px;border-block-end:1px solid var(--border-strong)}
+.h{margin:0;font-family:var(--font-heading);font-weight:800;font-size:48px;line-height:.95;text-transform:uppercase;letter-spacing:.01em;color:var(--fg);overflow-wrap:anywhere}
+.all{display:inline-flex;align-items:center;min-block-size:44px;text-decoration:none;white-space:nowrap}
+.all-t{color:var(--accent);font-weight:700;font-size:13.5px;text-transform:uppercase;letter-spacing:.06em}
+.all:hover .all-t{text-decoration:underline;text-underline-offset:3px}
+.list{display:grid;grid-template-columns:repeat(4, minmax(0, 1fr));gap:16px}
+@container shop (max-width: 899px){
+.sec{padding-block-start:32px}
+.h{font-size:34px}
+.list{grid-template-columns:repeat(2, minmax(0, 1fr));gap:12px}
+}

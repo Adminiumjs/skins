@@ -1,0 +1,21 @@
+.sec{display:flex;flex-direction:column;padding-block-start:56px}
+.head{display:flex;align-items:flex-end;gap:12px;margin-block-end:18px;padding-block-end:10px;border-block-end:1px solid var(--border-strong)}
+.h{margin:0;font-family:var(--font-heading);font-weight:800;font-size:48px;line-height:.95;text-transform:uppercase;letter-spacing:.01em;color:var(--fg);overflow-wrap:anywhere}
+.index{margin:0;padding-block:0;padding-inline:0;list-style:none;border-block-start:1px solid var(--border-strong)}
+.li{font-family:var(--font-mono);font-size:14px;color:var(--fg-muted);border-block-end:1px solid var(--border-strong)}
+.row{display:grid;grid-template-columns:auto minmax(0, 1fr) auto;align-items:center;gap:16px;min-block-size:72px;padding-block:10px;padding-inline:8px;text-decoration:none}
+.row:hover{background-color:var(--surface-2);color:var(--fg)}
+.ico{display:flex;align-items:center;justify-content:center;inline-size:44px;block-size:44px;border:1px solid var(--border-strong);color:var(--accent)}
+.ic{inline-size:22px;block-size:22px}
+.thumb{inline-size:64px;block-size:64px;overflow:hidden;border:1px solid var(--border-strong)}
+.thumb-img{inline-size:100%;block-size:100%;object-fit:cover}
+.name{font-family:var(--font-heading);font-weight:800;font-size:40px;line-height:1;text-transform:uppercase;color:var(--fg);overflow-wrap:anywhere}
+.count{font-family:var(--font-text);font-size:14px;font-weight:500;color:var(--fg-muted);white-space:nowrap}
+.row:hover .name{text-decoration:underline;text-underline-offset:4px}
+@container shop (max-width: 899px){
+.sec{padding-block-start:32px}
+.h{font-size:34px}
+.row{gap:10px;padding-inline:4px}
+.name{font-size:28px}
+.thumb{inline-size:48px;block-size:48px}
+}

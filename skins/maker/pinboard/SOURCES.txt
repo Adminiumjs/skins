@@ -1,0 +1,6 @@
+# Each font file and the upstream file it is: "fonts/<file>.woff2 <https address>"
+fonts/kalam-latin-700.woff2 https://registry.npmjs.org/@fontsource/kalam/-/kalam-5.3.1.tgz#package/files/kalam-latin-700-normal.woff2
+fonts/kalam-latin-ext-700.woff2 https://registry.npmjs.org/@fontsource/kalam/-/kalam-5.3.1.tgz#package/files/kalam-latin-ext-700-normal.woff2
+fonts/outfit-latin-wght.woff2 https://registry.npmjs.org/@fontsource-variable/outfit/-/outfit-5.3.1.tgz#package/files/outfit-latin-wght-normal.woff2
+fonts/outfit-latin-ext-wght.woff2 https://registry.npmjs.org/@fontsource-variable/outfit/-/outfit-5.3.1.tgz#package/files/outfit-latin-ext-wght-normal.woff2
+fonts/reem-kufi-arabic-wght.woff2 https://registry.npmjs.org/@fontsource-variable/reem-kufi/-/reem-kufi-5.3.1.tgz#package/files/reem-kufi-arabic-wght-normal.woff2

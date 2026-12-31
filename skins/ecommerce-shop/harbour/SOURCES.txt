@@ -1,0 +1,3 @@
+# Each font file and the upstream file it is: "fonts/<file>.woff2 <https address>"
+fonts/big-shoulders-display-700.woff2 https://registry.npmjs.org/@fontsource/big-shoulders-display/-/big-shoulders-display-5.3.1.tgz#package/files/big-shoulders-display-latin-700-normal.woff2
+fonts/rubik-400.woff2 https://registry.npmjs.org/@fontsource/rubik/-/rubik-5.3.1.tgz#package/files/rubik-latin-400-normal.woff2

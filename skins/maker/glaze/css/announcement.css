@@ -1,0 +1,55 @@
+.strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 2px 14px;
+  padding-block: 8px;
+  padding-inline: 20px;
+  background: var(--accent-2);
+  color: var(--accent-2-fg);
+  font-family: var(--font-text);
+  font-size: 14.5px;
+  line-height: 1.45;
+  text-align: center;
+}
+.strip .strip-text {
+  margin: 0;
+  color: var(--accent-2-fg);
+}
+.strip .strip-link {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 32px;
+  color: var(--accent-2-fg);
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-color: var(--accent-2-fg);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+  border-radius: 4px;
+}
+.strip .strip-link:hover {
+  color: var(--accent-2-fg);
+}
+.strip .strip-link .strip-link-text {
+  color: var(--accent-2-fg);
+  font-weight: 700;
+  text-decoration: underline;
+  text-decoration-color: var(--accent-2-fg);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+.strip .strip-link:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+@media (max-width: 640px) {
+  .strip {
+    padding-inline: 16px;
+    font-size: 14px;
+  }
+  .strip .strip-link {
+    min-block-size: 44px;
+  }
+}

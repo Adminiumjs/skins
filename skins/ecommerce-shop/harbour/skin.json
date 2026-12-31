@@ -1,0 +1,1312 @@
+{
+  "kit": "1.2",
+  "of": {
+    "app": "ecommerce-shop",
+    "contract": "1.5"
+  },
+  "name": "Harbour",
+  "defaultLanguage": "en",
+  "tokens": {
+    "light": {
+      "--bg": "#f5f0e4",
+      "--surface": "#fbf8f1",
+      "--surface-2": "#f2ecdf",
+      "--surface-3": "#e8e0cd",
+      "--border": "#d8cdb6",
+      "--border-strong": "#a3864b",
+      "--border-control": "#6b6350",
+      "--fg": "#13213a",
+      "--fg-muted": "#36435a",
+      "--fg-subtle": "#4a5568",
+      "--accent": "#17305a",
+      "--accent-fg": "#fbf8f1",
+      "--accent-2": "#bf1e2d",
+      "--accent-2-fg": "#ffffff",
+      "--pos": "#256437",
+      "--warn": "#844800",
+      "--danger": "#a81f22",
+      "--info": "#1d4c8c",
+      "--shadow-color": "rgba(19,33,58,.2)",
+      "--radius-card": "6px",
+      "--radius-control": "6px",
+      "--radius-chip": "999px",
+      "--radius-pill": "999px",
+      "--shadow": "none",
+      "--shadow-md": "none",
+      "--shadow-lg": "none",
+      "--font-display": "'Big Shoulders Display', system-ui, sans-serif",
+      "--font-heading": "'Big Shoulders Display', system-ui, sans-serif",
+      "--font-text": "'Rubik', system-ui, sans-serif"
+    },
+    "dark": {
+      "--bg": "#0a1220",
+      "--surface": "#0f192b",
+      "--surface-2": "#142036",
+      "--surface-3": "#1b2942",
+      "--border": "#283753",
+      "--border-strong": "#9a7f47",
+      "--border-control": "#7f8ca5",
+      "--fg": "#f1ece0",
+      "--fg-muted": "#c9ccd3",
+      "--fg-subtle": "#a8afbd",
+      "--accent": "#82b6e8",
+      "--accent-fg": "#0a1220",
+      "--accent-2": "#bf1e2d",
+      "--accent-2-fg": "#ffffff",
+      "--pos": "#74d08f",
+      "--warn": "#e8b45f",
+      "--danger": "#ff958a",
+      "--info": "#94bff5",
+      "--shadow-color": "rgba(0,0,0,.5)"
+    }
+  },
+  "slots": {
+    "product.card": {
+      "t": "stack",
+      "tag": "article",
+      "cls": "hb-card",
+      "c": [
+        {
+          "t": "link",
+          "to": "{item.to}",
+          "cls": "hb-card-link",
+          "c": [
+            {
+              "t": "grid",
+              "cls": "hb-card-photo",
+              "c": [
+                {
+                  "t": "image",
+                  "src": "{item.picture}",
+                  "when": "item.picture",
+                  "decorative": true,
+                  "cls": "hb-card-img"
+                },
+                {
+                  "t": "stack",
+                  "when": "!item.picture",
+                  "cls": "hb-card-ph",
+                  "c": [
+                    {
+                      "t": "icon",
+                      "name": "{item.icon}",
+                      "cls": "hb-card-icon"
+                    }
+                  ]
+                },
+                {
+                  "t": "row",
+                  "when": "item.isNew",
+                  "cls": "hb-card-new",
+                  "c": [
+                    {
+                      "t": "stack",
+                      "cls": "hb-card-tri",
+                      "c": []
+                    },
+                    {
+                      "t": "row",
+                      "on": "accent-2",
+                      "cls": "hb-card-newchip",
+                      "c": [
+                        {
+                          "t": "text",
+                          "text": "{t.new}",
+                          "inline": true,
+                          "cls": "hb-card-newword"
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "t": "stack",
+              "on": "accent",
+              "cls": "hb-card-strip",
+              "c": [
+                {
+                  "t": "heading",
+                  "level": 3,
+                  "text": "{item.name}",
+                  "cls": "hb-card-name"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "t": "stack",
+          "cls": "hb-card-body",
+          "c": [
+            {
+              "t": "text",
+              "parts": [
+                {
+                  "text": "{item.price}",
+                  "mono": true
+                }
+              ],
+              "cls": "hb-card-price"
+            },
+            {
+              "t": "text",
+              "when": "item.priceNote",
+              "text": "{item.priceNote}",
+              "cls": "hb-card-note"
+            },
+            {
+              "t": "text",
+              "when": "item.category",
+              "text": "{item.category}",
+              "cls": "hb-card-cat"
+            },
+            {
+              "t": "row",
+              "when": "item.stock",
+              "cls": "hb-card-stock",
+              "c": [
+                {
+                  "t": "stack",
+                  "when": "item.stock=in",
+                  "cls": "hb-ring hb-ring-in",
+                  "c": []
+                },
+                {
+                  "t": "stack",
+                  "when": "item.stock=low",
+                  "cls": "hb-ring hb-ring-low",
+                  "c": []
+                },
+                {
+                  "t": "stack",
+                  "when": "item.stock=out",
+                  "cls": "hb-ring hb-ring-out",
+                  "c": []
+                },
+                {
+                  "t": "text",
+                  "when": "item.stockLabel",
+                  "text": "{item.stockLabel}",
+                  "inline": true,
+                  "cls": "hb-card-stockword"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "header": {
+      "t": "grid",
+      "cls": "hb-head",
+      "c": [
+        {
+          "t": "link",
+          "to": "home",
+          "cls": "hb-brand",
+          "c": [
+            {
+              "t": "image",
+              "src": "{brand.logo}",
+              "when": "brand.logo",
+              "cls": "hb-logo",
+              "decorative": true
+            },
+            {
+              "t": "text",
+              "text": "{brand.name}",
+              "inline": true,
+              "cls": "hb-name"
+            }
+          ]
+        },
+        {
+          "t": "host",
+          "name": "nav",
+          "area": "nav"
+        },
+        {
+          "t": "host",
+          "name": "search",
+          "area": "search"
+        },
+        {
+          "t": "host",
+          "name": "account",
+          "area": "account"
+        },
+        {
+          "t": "host",
+          "name": "basket",
+          "area": "basket"
+        },
+        {
+          "t": "host",
+          "name": "menu",
+          "area": "menu"
+        },
+        {
+          "t": "row",
+          "tag": "ul",
+          "when": "pages",
+          "cls": "hb-pages",
+          "each": "pages",
+          "as": "p",
+          "item": {
+            "t": "stack",
+            "tag": "li",
+            "cls": "hb-page-item",
+            "c": [
+              {
+                "t": "link",
+                "to": "{p.to}",
+                "text": "{p.label}",
+                "cls": "hb-page"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "announcement": {
+      "t": "row",
+      "on": "accent-2",
+      "cls": "hb-ann",
+      "c": [
+        {
+          "t": "text",
+          "text": "{text}",
+          "inline": true,
+          "cls": "hb-ann-text"
+        },
+        {
+          "t": "text",
+          "when": "freeFrom",
+          "parts": [
+            {
+              "text": "{freeFrom}",
+              "mono": true
+            }
+          ],
+          "inline": true,
+          "cls": "hb-ann-fig"
+        },
+        {
+          "t": "link",
+          "when": "link",
+          "to": "{link.to}",
+          "text": "{link.label}",
+          "cls": "hb-ann-link"
+        }
+      ]
+    },
+    "home.hero": {
+      "t": "stack",
+      "tag": "section",
+      "cls": "hb-hero",
+      "c": [
+        {
+          "t": "row",
+          "cls": "hb-hero-top",
+          "c": [
+            {
+              "t": "stack",
+              "cls": "hb-hero-copy",
+              "c": [
+                {
+                  "t": "heading",
+                  "level": 1,
+                  "text": "{title}",
+                  "cls": "hb-hero-title"
+                },
+                {
+                  "t": "text",
+                  "when": "sub",
+                  "text": "{sub}",
+                  "cls": "hb-hero-sub"
+                },
+                {
+                  "t": "row",
+                  "cls": "hb-hero-act",
+                  "c": [
+                    {
+                      "t": "link",
+                      "to": "{cta.to}",
+                      "cls": "hb-hero-cta",
+                      "c": [
+                        {
+                          "t": "row",
+                          "on": "accent",
+                          "cls": "hb-hero-btn",
+                          "c": [
+                            {
+                              "t": "text",
+                              "text": "{cta.label}",
+                              "inline": true,
+                              "cls": "hb-hero-label"
+                            }
+                          ]
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "t": "image",
+              "src": "{picture}",
+              "when": "picture",
+              "decorative": true,
+              "cls": "hb-hero-pic"
+            },
+            {
+              "t": "stack",
+              "when": "!picture",
+              "cls": "hb-hero-mark",
+              "c": [
+                {
+                  "t": "image",
+                  "src": "{logo}",
+                  "when": "logo",
+                  "decorative": true,
+                  "cls": "hb-hero-logo"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "t": "stack",
+          "cls": "hb-hero-rope",
+          "c": []
+        }
+      ]
+    },
+    "home.new": {
+      "t": "stack",
+      "tag": "section",
+      "cls": "hb-sec",
+      "c": [
+        {
+          "t": "row",
+          "cls": "hb-sec-head",
+          "c": [
+            {
+              "t": "heading",
+              "level": 2,
+              "text": "{t.title}",
+              "cls": "hb-sec-title"
+            },
+            {
+              "t": "link",
+              "to": "{seeAll}",
+              "text": "{t.seeAll}",
+              "cls": "hb-sec-all"
+            }
+          ]
+        },
+        {
+          "t": "grid",
+          "cls": "hb-sec-grid",
+          "each": "items",
+          "as": "item",
+          "item": "@product.card"
+        }
+      ]
+    },
+    "home.featured": {
+      "t": "stack",
+      "tag": "section",
+      "cls": "hb-sec",
+      "c": [
+        {
+          "t": "row",
+          "cls": "hb-sec-head",
+          "c": [
+            {
+              "t": "heading",
+              "level": 2,
+              "text": "{w.featuredTitle}",
+              "cls": "hb-sec-title"
+            },
+            {
+              "t": "link",
+              "to": "{seeAll}",
+              "text": "{t.seeAll}",
+              "cls": "hb-sec-all"
+            }
+          ]
+        },
+        {
+          "t": "grid",
+          "cls": "hb-sec-grid",
+          "each": "items",
+          "as": "item",
+          "item": "@product.card"
+        }
+      ]
+    },
+    "home.categories": {
+      "t": "stack",
+      "tag": "section",
+      "cls": "hb-cats",
+      "c": [
+        {
+          "t": "heading",
+          "level": 2,
+          "text": "{t.title}",
+          "cls": "hb-sec-title"
+        },
+        {
+          "t": "grid",
+          "tag": "ul",
+          "cls": "hb-cat-grid",
+          "each": "items",
+          "as": "cat",
+          "item": {
+            "t": "stack",
+            "tag": "li",
+            "cls": "hb-cat",
+            "c": [
+              {
+                "t": "link",
+                "to": "{cat.to}",
+                "cls": "hb-cat-link",
+                "c": [
+                  {
+                    "t": "grid",
+                    "cls": "hb-cat-sq",
+                    "c": [
+                      {
+                        "t": "stack",
+                        "cls": "hb-cat-flag",
+                        "c": []
+                      },
+                      {
+                        "t": "stack",
+                        "cls": "hb-cat-disc",
+                        "c": [
+                          {
+                            "t": "image",
+                            "src": "{cat.picture}",
+                            "when": "cat.picture",
+                            "decorative": true,
+                            "cls": "hb-cat-pic"
+                          },
+                          {
+                            "t": "icon",
+                            "name": "{cat.icon}",
+                            "when": "!cat.picture",
+                            "cls": "hb-cat-icon"
+                          }
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "t": "row",
+                    "cls": "hb-cat-cap",
+                    "c": [
+                      {
+                        "t": "text",
+                        "text": "{cat.name}",
+                        "inline": true,
+                        "cls": "hb-cat-name"
+                      },
+                      {
+                        "t": "text",
+                        "parts": [
+                          {
+                            "text": "{cat.count}",
+                            "mono": true
+                          }
+                        ],
+                        "inline": true,
+                        "cls": "hb-cat-count"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "home.benefits": {
+      "t": "stack",
+      "tag": "section",
+      "cls": "hb-ben",
+      "c": [
+        {
+          "t": "heading",
+          "level": 2,
+          "text": "{w.benefitsTitle}",
+          "cls": "hb-sec-title"
+        },
+        {
+          "t": "grid",
+          "tag": "ul",
+          "cls": "hb-ben-grid",
+          "each": "items",
+          "as": "b",
+          "item": {
+            "t": "row",
+            "tag": "li",
+            "cls": "hb-ben-badge",
+            "c": [
+              {
+                "t": "icon",
+                "name": "{b.icon}",
+                "cls": "hb-ben-icon"
+              },
+              {
+                "t": "text",
+                "text": "{b.label}",
+                "inline": true,
+                "cls": "hb-ben-label"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "home.story": {
+      "t": "row",
+      "tag": "section",
+      "cls": "hb-story",
+      "c": [
+        {
+          "t": "stack",
+          "cls": "hb-story-page",
+          "c": [
+            {
+              "t": "heading",
+              "level": 2,
+              "text": "{t.title}",
+              "cls": "hb-sec-title"
+            },
+            {
+              "t": "text",
+              "text": "{text}",
+              "cls": "hb-story-text"
+            },
+            {
+              "t": "link",
+              "to": "{more}",
+              "text": "{t.readMore}",
+              "cls": "hb-story-more"
+            }
+          ]
+        },
+        {
+          "t": "image",
+          "src": "{picture}",
+          "when": "picture",
+          "decorative": true,
+          "cls": "hb-story-pic"
+        }
+      ]
+    },
+    "product.info": {
+      "t": "grid",
+      "tag": "section",
+      "cls": "hb-pi",
+      "c": [
+        {
+          "t": "host",
+          "name": "gallery",
+          "area": "gallery"
+        },
+        {
+          "t": "stack",
+          "cls": "hb-pi-main",
+          "c": [
+            {
+              "t": "link",
+              "when": "category",
+              "to": "{category.to}",
+              "text": "{category.label}",
+              "cls": "hb-pi-cat"
+            },
+            {
+              "t": "heading",
+              "level": 1,
+              "text": "{name}",
+              "cls": "hb-pi-name"
+            },
+            {
+              "t": "host",
+              "name": "rating"
+            },
+            {
+              "t": "text",
+              "parts": [
+                {
+                  "text": "{price}",
+                  "mono": true
+                }
+              ],
+              "cls": "hb-pi-price"
+            },
+            {
+              "t": "text",
+              "when": "priceNote",
+              "text": "{priceNote}",
+              "cls": "hb-pi-note"
+            },
+            {
+              "t": "text",
+              "when": "blurb",
+              "text": "{blurb}",
+              "cls": "hb-pi-blurb"
+            },
+            {
+              "t": "host",
+              "name": "stock"
+            },
+            {
+              "t": "host",
+              "name": "buy"
+            },
+            {
+              "t": "row",
+              "tag": "ul",
+              "cls": "hb-pi-prom",
+              "each": "promises",
+              "as": "p",
+              "item": {
+                "t": "row",
+                "tag": "li",
+                "cls": "hb-pi-badge",
+                "c": [
+                  {
+                    "t": "icon",
+                    "name": "{p.icon}",
+                    "cls": "hb-pi-icon"
+                  },
+                  {
+                    "t": "text",
+                    "text": "{p.label}",
+                    "inline": true,
+                    "cls": "hb-pi-plabel"
+                  }
+                ]
+              }
+            },
+            {
+              "t": "text",
+              "when": "sku",
+              "parts": [
+                {
+                  "text": "{sku}",
+                  "mono": true
+                }
+              ],
+              "cls": "hb-pi-sku"
+            }
+          ]
+        }
+      ]
+    },
+    "product.details": {
+      "t": "grid",
+      "tag": "section",
+      "cls": "hb-pd",
+      "c": [
+        {
+          "t": "stack",
+          "cls": "hb-pd-col",
+          "c": [
+            {
+              "t": "heading",
+              "level": 2,
+              "text": "{t.details}",
+              "cls": "hb-sec-title"
+            },
+            {
+              "t": "text",
+              "text": "{text}",
+              "cls": "hb-pd-text"
+            },
+            {
+              "t": "row",
+              "tag": "ul",
+              "cls": "hb-pd-prom",
+              "each": "promises",
+              "as": "p",
+              "item": {
+                "t": "row",
+                "tag": "li",
+                "cls": "hb-pd-badge",
+                "c": [
+                  {
+                    "t": "icon",
+                    "name": "{p.icon}",
+                    "cls": "hb-pd-icon"
+                  },
+                  {
+                    "t": "text",
+                    "text": "{p.label}",
+                    "inline": true,
+                    "cls": "hb-pd-plabel"
+                  }
+                ]
+              }
+            },
+            {
+              "t": "link",
+              "to": "{more}",
+              "text": "{t.shipping}",
+              "cls": "hb-pd-more"
+            }
+          ]
+        },
+        {
+          "t": "stack",
+          "cls": "hb-pd-col",
+          "c": [
+            {
+              "t": "heading",
+              "level": 2,
+              "text": "{t.specs}",
+              "cls": "hb-sec-title"
+            },
+            {
+              "t": "stack",
+              "tag": "ul",
+              "cls": "hb-pd-table",
+              "each": "specs",
+              "as": "s",
+              "item": {
+                "t": "row",
+                "tag": "li",
+                "cls": "hb-pd-row",
+                "c": [
+                  {
+                    "t": "text",
+                    "text": "{s.label}",
+                    "inline": true,
+                    "cls": "hb-pd-label"
+                  },
+                  {
+                    "t": "text",
+                    "text": "{s.value}",
+                    "inline": true,
+                    "cls": "hb-pd-value"
+                  }
+                ]
+              }
+            },
+            {
+              "t": "text",
+              "when": "sku",
+              "parts": [
+                {
+                  "text": "{sku}",
+                  "mono": true
+                }
+              ],
+              "cls": "hb-pd-sku"
+            }
+          ]
+        }
+      ]
+    },
+    "product.related": {
+      "t": "stack",
+      "tag": "section",
+      "cls": "hb-sec",
+      "c": [
+        {
+          "t": "row",
+          "cls": "hb-sec-head",
+          "c": [
+            {
+              "t": "heading",
+              "level": 2,
+              "text": "{t.title}",
+              "cls": "hb-sec-title"
+            }
+          ]
+        },
+        {
+          "t": "grid",
+          "cls": "hb-sec-grid",
+          "each": "items",
+          "as": "item",
+          "item": "@product.card"
+        }
+      ]
+    },
+    "footer": {
+      "t": "stack",
+      "cls": "hb-foot",
+      "c": [
+        {
+          "t": "grid",
+          "cls": "hb-foot-top",
+          "c": [
+            {
+              "t": "stack",
+              "cls": "hb-foot-plate-col",
+              "c": [
+                {
+                  "t": "stack",
+                  "tag": "address",
+                  "cls": "hb-plate",
+                  "c": [
+                    {
+                      "t": "image",
+                      "src": "{brand.logo}",
+                      "when": "brand.logo",
+                      "decorative": true,
+                      "cls": "hb-plate-logo"
+                    },
+                    {
+                      "t": "text",
+                      "text": "{brand.name}",
+                      "cls": "hb-plate-name"
+                    },
+                    {
+                      "t": "stack",
+                      "cls": "hb-plate-lines",
+                      "each": "address",
+                      "as": "line",
+                      "item": {
+                        "t": "text",
+                        "text": "{line}",
+                        "cls": "hb-plate-line"
+                      }
+                    },
+                    {
+                      "t": "link",
+                      "when": "email",
+                      "to": "{email.to}",
+                      "text": "{email.label}",
+                      "cls": "hb-foot-link"
+                    }
+                  ]
+                },
+                {
+                  "t": "text",
+                  "when": "tagline",
+                  "text": "{tagline}",
+                  "cls": "hb-foot-tag"
+                }
+              ]
+            },
+            {
+              "t": "stack",
+              "cls": "hb-foot-col",
+              "c": [
+                {
+                  "t": "heading",
+                  "level": 2,
+                  "text": "{t.shop}",
+                  "cls": "hb-foot-h"
+                },
+                {
+                  "t": "stack",
+                  "tag": "ul",
+                  "cls": "hb-foot-list",
+                  "each": "shop",
+                  "as": "l",
+                  "item": {
+                    "t": "stack",
+                    "tag": "li",
+                    "cls": "hb-foot-li",
+                    "c": [
+                      {
+                        "t": "link",
+                        "to": "{l.to}",
+                        "text": "{l.label}",
+                        "cls": "hb-foot-link"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "t": "stack",
+                  "tag": "ul",
+                  "when": "pages",
+                  "cls": "hb-foot-list",
+                  "each": "pages",
+                  "as": "l",
+                  "item": {
+                    "t": "stack",
+                    "tag": "li",
+                    "cls": "hb-foot-li",
+                    "c": [
+                      {
+                        "t": "link",
+                        "to": "{l.to}",
+                        "text": "{l.label}",
+                        "cls": "hb-foot-link"
+                      }
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "t": "stack",
+              "cls": "hb-foot-col",
+              "c": [
+                {
+                  "t": "heading",
+                  "level": 2,
+                  "text": "{t.help}",
+                  "cls": "hb-foot-h"
+                },
+                {
+                  "t": "stack",
+                  "tag": "ul",
+                  "cls": "hb-foot-list",
+                  "each": "help",
+                  "as": "l",
+                  "item": {
+                    "t": "stack",
+                    "tag": "li",
+                    "cls": "hb-foot-li",
+                    "c": [
+                      {
+                        "t": "link",
+                        "to": "{l.to}",
+                        "text": "{l.label}",
+                        "cls": "hb-foot-link"
+                      }
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "t": "stack",
+              "cls": "hb-foot-col",
+              "c": [
+                {
+                  "t": "heading",
+                  "level": 2,
+                  "text": "{t.about}",
+                  "cls": "hb-foot-h"
+                },
+                {
+                  "t": "stack",
+                  "tag": "ul",
+                  "cls": "hb-foot-list",
+                  "each": "about",
+                  "as": "l",
+                  "item": {
+                    "t": "stack",
+                    "tag": "li",
+                    "cls": "hb-foot-li",
+                    "c": [
+                      {
+                        "t": "link",
+                        "to": "{l.to}",
+                        "text": "{l.label}",
+                        "cls": "hb-foot-link"
+                      }
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "t": "stack",
+              "cls": "hb-foot-col hb-foot-touch",
+              "c": [
+                {
+                  "t": "heading",
+                  "level": 2,
+                  "text": "{t.getInTouch}",
+                  "cls": "hb-foot-h"
+                },
+                {
+                  "t": "stack",
+                  "tag": "ul",
+                  "when": "contact",
+                  "cls": "hb-foot-list",
+                  "each": "contact",
+                  "as": "ct",
+                  "item": {
+                    "t": "stack",
+                    "tag": "li",
+                    "cls": "hb-foot-li",
+                    "c": [
+                      {
+                        "t": "link",
+                        "when": "ct.to",
+                        "to": "{ct.to}",
+                        "text": "{ct.text}",
+                        "cls": "hb-foot-link"
+                      },
+                      {
+                        "t": "text",
+                        "when": "!ct.to",
+                        "text": "{ct.text}",
+                        "cls": "hb-foot-plain"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "t": "stack",
+                  "tag": "ul",
+                  "when": "links",
+                  "cls": "hb-foot-list",
+                  "each": "links",
+                  "as": "l",
+                  "item": {
+                    "t": "stack",
+                    "tag": "li",
+                    "cls": "hb-foot-li",
+                    "c": [
+                      {
+                        "t": "link",
+                        "to": "{l.to}",
+                        "text": "{l.label}",
+                        "cls": "hb-foot-link"
+                      }
+                    ]
+                  }
+                }
+              ],
+              "when": "contact"
+            },
+            {
+              "t": "stack",
+              "when": "!contact",
+              "cls": "hb-foot-col hb-foot-touch",
+              "c": [
+                {
+                  "t": "stack",
+                  "when": "links",
+                  "cls": "hb-foot-col",
+                  "c": [
+                    {
+                      "t": "heading",
+                      "level": 2,
+                      "text": "{t.getInTouch}",
+                      "cls": "hb-foot-h"
+                    },
+                    {
+                      "t": "stack",
+                      "tag": "ul",
+                      "when": "links",
+                      "cls": "hb-foot-list",
+                      "each": "links",
+                      "as": "l",
+                      "item": {
+                        "t": "stack",
+                        "tag": "li",
+                        "cls": "hb-foot-li",
+                        "c": [
+                          {
+                            "t": "link",
+                            "to": "{l.to}",
+                            "text": "{l.label}",
+                            "cls": "hb-foot-link"
+                          }
+                        ]
+                      }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "t": "stack",
+          "cls": "hb-foot-news",
+          "c": [
+            {
+              "t": "host",
+              "name": "news"
+            }
+          ]
+        },
+        {
+          "t": "row",
+          "cls": "hb-foot-bar",
+          "c": [
+            {
+              "t": "host",
+              "name": "language"
+            },
+            {
+              "t": "host",
+              "name": "theme"
+            }
+          ]
+        }
+      ]
+    },
+    "page.text": {
+      "t": "row",
+      "tag": "article",
+      "cls": "hb-pt",
+      "c": [
+        {
+          "t": "stack",
+          "cls": "hb-pt-head",
+          "c": [
+            {
+              "t": "heading",
+              "level": 1,
+              "text": "{title}",
+              "cls": "hb-pt-title"
+            },
+            {
+              "t": "row",
+              "cls": "hb-pt-meta",
+              "c": [
+                {
+                  "t": "text",
+                  "when": "changed",
+                  "text": "{changed}",
+                  "inline": true,
+                  "cls": "hb-pt-changed"
+                },
+                {
+                  "t": "host",
+                  "name": "print"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "t": "stack",
+          "when": "toc",
+          "cls": "hb-pt-toc",
+          "c": [
+            {
+              "t": "stack",
+              "tag": "ol",
+              "cls": "hb-pt-tocl",
+              "each": "sections",
+              "as": "s",
+              "item": {
+                "t": "stack",
+                "tag": "li",
+                "cls": "hb-pt-toci",
+                "c": [
+                  {
+                    "t": "text",
+                    "text": "{s.title}",
+                    "inline": true,
+                    "cls": "hb-pt-toct"
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "t": "stack",
+          "cls": "hb-pt-main",
+          "c": [
+            {
+              "t": "text",
+              "text": "{body}",
+              "cls": "hb-pt-body"
+            },
+            {
+              "t": "stack",
+              "when": "sections",
+              "cls": "hb-pt-secs",
+              "each": "sections",
+              "as": "s",
+              "item": {
+                "t": "stack",
+                "tag": "section",
+                "cls": "hb-pt-sec",
+                "c": [
+                  {
+                    "t": "heading",
+                    "level": 2,
+                    "text": "{s.title}",
+                    "cls": "hb-pt-stitle"
+                  },
+                  {
+                    "t": "text",
+                    "text": "{s.body}",
+                    "cls": "hb-pt-sbody"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "words": {
+    "en": {
+      "featuredTitle": "From the chandlery",
+      "benefitsTitle": "Shipshape promises"
+    },
+    "de": {
+      "featuredTitle": "Vom Schiffsausrüster",
+      "benefitsTitle": "Seeklare Versprechen"
+    },
+    "fr": {
+      "featuredTitle": "Du shipchandler",
+      "benefitsTitle": "Des promesses bien amarrées"
+    },
+    "cs": {
+      "featuredTitle": "Z lodní výstrojny",
+      "benefitsTitle": "Sliby v lodním pořádku"
+    },
+    "da": {
+      "featuredTitle": "Fra skibshandleren",
+      "benefitsTitle": "Løfter, der holder vand"
+    },
+    "ar": {
+      "featuredTitle": "من متجر لوازم السفن",
+      "benefitsTitle": "وعود محكمة"
+    },
+    "zh-CN": {
+      "featuredTitle": "船具店精选",
+      "benefitsTitle": "井然有序的承诺"
+    },
+    "zh-TW": {
+      "featuredTitle": "船具店精選",
+      "benefitsTitle": "井然有序的承諾"
+    }
+  },
+  "faces": [
+    {
+      "family": "Big Shoulders Display",
+      "file": "fonts/big-shoulders-display-700.woff2",
+      "weight": "700"
+    },
+    {
+      "family": "Rubik",
+      "file": "fonts/rubik-400.woff2",
+      "weight": "400"
+    }
+  ],
+  "styles": {
+    "product.card": "css/product-card.css",
+    "header": "css/header.css",
+    "announcement": "css/announcement.css",
+    "home.hero": "css/home-hero.css",
+    "home.new": "css/home-new.css",
+    "home.featured": "css/home-featured.css",
+    "product.related": "css/product-related.css",
+    "home.categories": "css/home-categories.css",
+    "home.benefits": "css/home-benefits.css",
+    "home.story": "css/home-story.css",
+    "product.info": "css/product-info.css",
+    "product.details": "css/product-details.css",
+    "footer": "css/footer.css",
+    "page.text": "css/page-text.css"
+  }
+}

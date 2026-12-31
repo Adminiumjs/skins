@@ -1,0 +1,21 @@
+.wrap{background-color:var(--bg);color:var(--fg);padding-block:10px 12px;padding-inline:0}
+.bar{display:grid;grid-template-columns:auto auto minmax(0,1fr) minmax(180px,240px) auto;grid-template-areas:"brand nav pages search tools";align-items:center;gap:10px 20px;max-inline-size:1200px;margin-inline:auto;padding-block:10px;padding-inline:24px;background-color:var(--surface-3);color:var(--fg);border-block:1px dashed var(--border-strong);box-shadow:var(--shadow)}
+.brand{grid-area:brand;display:flex;align-items:center;gap:12px;min-block-size:44px;color:var(--fg);text-decoration:none;border-radius:var(--radius-control)}
+.brand::before{content:"";inline-size:16px;block-size:16px;flex:0 0 auto;border-radius:50%;background-color:var(--accent);color:var(--accent-fg);background-image:radial-gradient(circle at 35% 30%,color-mix(in srgb,var(--accent-fg) 45%,var(--accent)) 0 2px,var(--accent) 4px 100%);box-shadow:var(--shadow)}
+.logo{inline-size:128px;block-size:42px;object-fit:contain;border-radius:var(--radius-card)}
+.words{display:flex;flex-direction:column;gap:2px}
+.name{font-family:var(--font-display);font-size:30px;font-weight:700;line-height:1}
+.tag{font-size:11px;font-weight:600;letter-spacing:.1em;color:var(--fg-subtle)}
+.navwrap{grid-area:nav}
+.pages{grid-area:pages;display:flex;flex-wrap:wrap;gap:2px}
+.pg{display:inline-flex;align-items:center;min-block-size:38px;padding-block:8px;padding-inline:10px;border-radius:var(--radius-control);font-size:15px;font-weight:500;color:var(--fg-muted);text-decoration:none}
+.pg:hover{color:var(--fg);text-decoration:underline;text-decoration-style:wavy;text-decoration-color:var(--accent);text-underline-offset:6px}
+.tools{grid-area:tools;display:flex;align-items:center;gap:8px}
+@media (max-width: 899px){
+.wrap{padding-block:8px}
+.bar{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"brand tools" "search search" "nav nav";padding-block:8px 10px;padding-inline:14px;gap:8px 10px}
+.pages{display:none}
+.tag{display:none}
+.name{font-size:26px}
+.logo{inline-size:110px;block-size:36px}
+}

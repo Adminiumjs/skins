@@ -1,0 +1,953 @@
+{
+  "kit": "1.2",
+  "of": {
+    "app": "maker",
+    "contract": "1.2"
+  },
+  "name": "Glaze",
+  "defaultLanguage": "en",
+  "tokens": {
+    "light": {
+      "--bg": "#f4ede0",
+      "--surface": "#fbf7ef",
+      "--surface-2": "#f1e9da",
+      "--surface-3": "#e6dac4",
+      "--border": "#ddd0b8",
+      "--border-strong": "#c9b899",
+      "--border-control": "#7b6f5e",
+      "--fg": "#1e1b17",
+      "--fg-muted": "#4a4339",
+      "--fg-subtle": "#5a5246",
+      "--accent": "#1e4fa3",
+      "--accent-fg": "#fbf7ef",
+      "--accent-2": "#a8cbb5",
+      "--accent-2-fg": "#13201a",
+      "--pos": "#1e6a44",
+      "--warn": "#875200",
+      "--danger": "#ad2a20",
+      "--info": "#1f5895",
+      "--shadow-color": "rgba(30,45,80,.12)",
+      "--radius-card": "14px",
+      "--radius-control": "10px",
+      "--radius-chip": "999px",
+      "--radius-pill": "999px",
+      "--font-display": "\"Gloock\", serif",
+      "--font-heading": "\"Gloock\", serif",
+      "--font-text": "\"Hanken Grotesk\", system-ui, sans-serif",
+      "--shadow": "0 1px 2px var(--shadow-color)",
+      "--shadow-md": "0 2px 8px var(--shadow-color)",
+      "--shadow-lg": "0 10px 28px var(--shadow-color)"
+    },
+    "dark": {
+      "--bg": "#16110d",
+      "--surface": "#1f1914",
+      "--surface-2": "#261f19",
+      "--surface-3": "#30271f",
+      "--border": "#3a3028",
+      "--border-strong": "#4e4237",
+      "--border-control": "#8d806f",
+      "--fg": "#f3ebdd",
+      "--fg-muted": "#cfc3b0",
+      "--fg-subtle": "#b6a993",
+      "--accent": "#8eaef2",
+      "--accent-fg": "#14110d",
+      "--accent-2": "#8fbea2",
+      "--accent-2-fg": "#0f1511",
+      "--pos": "#77c99c",
+      "--warn": "#e3ae5e",
+      "--danger": "#ff9184",
+      "--info": "#8fbaf0",
+      "--shadow-color": "rgba(0,0,0,.5)"
+    }
+  },
+  "slots": {
+    "header": {
+      "t": "grid",
+      "cls": "top",
+      "c": [
+        {
+          "t": "link",
+          "to": "shop",
+          "cls": "top-brand",
+          "c": [
+            {
+              "t": "image",
+              "src": "{brand.logo}",
+              "when": "brand.logo",
+              "alt": "{brand.name}",
+              "cls": "top-logo"
+            },
+            {
+              "t": "stack",
+              "when": "!brand.logo",
+              "cls": "top-wordmark",
+              "c": [
+                {
+                  "t": "text",
+                  "inline": true,
+                  "text": "{brand.name}",
+                  "cls": "top-name"
+                },
+                {
+                  "t": "text",
+                  "inline": true,
+                  "text": "{brand.tagline}",
+                  "when": "brand.tagline",
+                  "cls": "top-tagline"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "t": "row",
+          "tag": "nav",
+          "label": "{brand.name}",
+          "cls": "top-pages",
+          "each": "pages",
+          "as": "p",
+          "item": {
+            "t": "link",
+            "to": "{p.to}",
+            "text": "{p.label}",
+            "cls": "top-page"
+          }
+        },
+        {
+          "t": "host",
+          "name": "search",
+          "area": "search"
+        },
+        {
+          "t": "host",
+          "name": "theme",
+          "area": "theme"
+        },
+        {
+          "t": "host",
+          "name": "basket",
+          "area": "basket"
+        },
+        {
+          "t": "host",
+          "name": "nav",
+          "area": "nav"
+        }
+      ]
+    },
+    "announcement": {
+      "t": "row",
+      "tag": "aside",
+      "label": "{t.label}",
+      "on": "accent-2",
+      "cls": "strip",
+      "c": [
+        {
+          "t": "text",
+          "text": "{text}",
+          "cls": "strip-text"
+        },
+        {
+          "t": "link",
+          "to": "{link.to}",
+          "when": "link",
+          "cls": "strip-link",
+          "c": [
+            {
+              "t": "text",
+              "inline": true,
+              "text": "{link.label}",
+              "cls": "strip-link-text"
+            }
+          ]
+        }
+      ]
+    },
+    "home.hero": {
+      "t": "grid",
+      "tag": "section",
+      "cls": "hero",
+      "c": [
+        {
+          "t": "stack",
+          "cls": "hero-copy",
+          "c": [
+            {
+              "t": "heading",
+              "level": 1,
+              "text": "{title}",
+              "cls": "hero-title"
+            },
+            {
+              "t": "text",
+              "text": "{sub}",
+              "when": "sub",
+              "cls": "hero-sub"
+            },
+            {
+              "t": "row",
+              "cls": "hero-actions",
+              "c": [
+                {
+                  "t": "link",
+                  "to": "{cta.to}",
+                  "text": "{cta.label}",
+                  "cls": "hero-cta"
+                },
+                {
+                  "t": "row",
+                  "when": "figure",
+                  "cls": "hero-figure",
+                  "c": [
+                    {
+                      "t": "icon",
+                      "name": "flame",
+                      "when": "figure.kind=lead-days",
+                      "cls": "hero-figure-icon"
+                    },
+                    {
+                      "t": "icon",
+                      "name": "package",
+                      "when": "figure.kind=post-by",
+                      "cls": "hero-figure-icon"
+                    },
+                    {
+                      "t": "text",
+                      "inline": true,
+                      "parts": [
+                        {
+                          "text": "{figure.value}",
+                          "mono": true
+                        }
+                      ],
+                      "cls": "hero-figure-value"
+                    },
+                    {
+                      "t": "text",
+                      "inline": true,
+                      "text": "{figure.unit}",
+                      "when": "figure.unit",
+                      "cls": "hero-figure-unit"
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "t": "stack",
+          "cls": "hero-art",
+          "c": [
+            {
+              "t": "image",
+              "src": "{picture}",
+              "when": "picture",
+              "decorative": true,
+              "cls": "hero-photo"
+            },
+            {
+              "t": "stack",
+              "when": "!picture",
+              "cls": "hero-tile",
+              "c": []
+            }
+          ]
+        }
+      ]
+    },
+    "product.card": {
+      "t": "stack",
+      "tag": "article",
+      "cls": "card",
+      "c": [
+        {
+          "t": "link",
+          "to": "{item.to}",
+          "cls": "card-link",
+          "c": [
+            {
+              "t": "stack",
+              "cls": "card-photo",
+              "c": [
+                {
+                  "t": "image",
+                  "src": "{item.picture}",
+                  "when": "item.picture",
+                  "decorative": true,
+                  "cls": "card-img"
+                },
+                {
+                  "t": "stack",
+                  "when": "!item.picture",
+                  "cls": "card-ground",
+                  "c": [
+                    {
+                      "t": "icon",
+                      "name": "{item.icon}",
+                      "cls": "card-icon"
+                    }
+                  ]
+                },
+                {
+                  "t": "stack",
+                  "on": "accent-2",
+                  "when": "item.yours",
+                  "cls": "card-chip",
+                  "c": [
+                    {
+                      "t": "text",
+                      "inline": true,
+                      "text": "{w.yours}",
+                      "cls": "card-chip-text"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "t": "heading",
+              "level": 3,
+              "text": "{item.name}",
+              "cls": "card-name"
+            },
+            {
+              "t": "text",
+              "text": "{item.made}",
+              "cls": "card-made"
+            },
+            {
+              "t": "row",
+              "cls": "card-buy",
+              "c": [
+                {
+                  "t": "text",
+                  "parts": [
+                    {
+                      "text": "{item.price}",
+                      "mono": true
+                    }
+                  ],
+                  "cls": "card-price"
+                },
+                {
+                  "t": "text",
+                  "parts": [
+                    {
+                      "text": "{item.size}",
+                      "mono": true
+                    }
+                  ],
+                  "when": "item.size",
+                  "cls": "card-size"
+                }
+              ]
+            },
+            {
+              "t": "stack",
+              "cls": "card-lead",
+              "c": [
+                {
+                  "t": "text",
+                  "text": "{w.madeToOrder}",
+                  "cls": "card-order"
+                },
+                {
+                  "t": "text",
+                  "text": "{item.lead}",
+                  "cls": "card-leadtime"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "home.benefits": {
+      "t": "stack",
+      "tag": "section",
+      "cls": "why",
+      "c": [
+        {
+          "t": "heading",
+          "level": 2,
+          "text": "{w.benefitsTitle}",
+          "cls": "why-title"
+        },
+        {
+          "t": "grid",
+          "tag": "ul",
+          "cls": "why-grid",
+          "each": "items",
+          "as": "item",
+          "item": {
+            "t": "stack",
+            "tag": "li",
+            "cls": "why-tile",
+            "c": [
+              {
+                "t": "row",
+                "when": "item.figure",
+                "cls": "why-figure",
+                "c": [
+                  {
+                    "t": "text",
+                    "inline": true,
+                    "parts": [
+                      {
+                        "text": "{item.figure.value}",
+                        "mono": true
+                      }
+                    ],
+                    "cls": "why-num"
+                  },
+                  {
+                    "t": "text",
+                    "inline": true,
+                    "text": "{item.figure.unit}",
+                    "when": "item.figure.unit",
+                    "cls": "why-unit"
+                  }
+                ]
+              },
+              {
+                "t": "heading",
+                "level": 3,
+                "text": "{item.label}",
+                "cls": "why-label"
+              },
+              {
+                "t": "text",
+                "text": "{item.text}",
+                "cls": "why-text"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "home.categories": {
+      "t": "stack",
+      "tag": "section",
+      "cls": "kinds",
+      "c": [
+        {
+          "t": "heading",
+          "level": 2,
+          "text": "{w.categoriesTitle}",
+          "cls": "kinds-title"
+        },
+        {
+          "t": "row",
+          "tag": "ul",
+          "cls": "kinds-row",
+          "each": "items",
+          "as": "item",
+          "item": {
+            "t": "stack",
+            "tag": "li",
+            "cls": "kinds-item",
+            "c": [
+              {
+                "t": "link",
+                "to": "{item.to}",
+                "cls": "kinds-link",
+                "c": [
+                  {
+                    "t": "image",
+                    "src": "{item.picture}",
+                    "when": "item.picture",
+                    "decorative": true,
+                    "cls": "kinds-photo"
+                  },
+                  {
+                    "t": "stack",
+                    "when": "!item.picture",
+                    "cls": "kinds-tile",
+                    "c": []
+                  },
+                  {
+                    "t": "text",
+                    "inline": true,
+                    "text": "{item.name}",
+                    "cls": "kinds-name"
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "page.text": {
+      "t": "stack",
+      "tag": "article",
+      "cls": "doc",
+      "c": [
+        {
+          "t": "stack",
+          "tag": "header",
+          "cls": "doc-head",
+          "c": [
+            {
+              "t": "heading",
+              "level": 1,
+              "text": "{title}",
+              "cls": "doc-title"
+            },
+            {
+              "t": "row",
+              "cls": "doc-meta",
+              "c": [
+                {
+                  "t": "text",
+                  "when": "changed",
+                  "parts": [
+                    {
+                      "text": "{t.changed} "
+                    },
+                    {
+                      "text": "{changed}",
+                      "mono": true
+                    }
+                  ],
+                  "cls": "doc-changed"
+                },
+                {
+                  "t": "host",
+                  "name": "print"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "t": "text",
+          "text": "{t.notWritten}",
+          "when": "!sections",
+          "cls": "doc-empty"
+        },
+        {
+          "t": "row",
+          "cls": "doc-body",
+          "c": [
+            {
+              "t": "stack",
+              "tag": "nav",
+              "label": "{t.toc}",
+              "when": "toc",
+              "cls": "doc-toc",
+              "c": [
+                {
+                  "t": "text",
+                  "text": "{t.toc}",
+                  "cls": "doc-toc-title"
+                },
+                {
+                  "t": "stack",
+                  "tag": "ol",
+                  "cls": "doc-toc-list",
+                  "each": "sections",
+                  "as": "s",
+                  "item": {
+                    "t": "stack",
+                    "tag": "li",
+                    "cls": "doc-toc-item",
+                    "c": [
+                      {
+                        "t": "link",
+                        "to": "{s.id}",
+                        "parts": [
+                          {
+                            "text": "{s.n}",
+                            "mono": true
+                          },
+                          {
+                            "text": " {s.heading}"
+                          }
+                        ],
+                        "cls": "doc-toc-link"
+                      }
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "t": "stack",
+              "cls": "doc-sections",
+              "each": "sections",
+              "as": "s",
+              "item": {
+                "t": "stack",
+                "tag": "section",
+                "cls": "doc-section",
+                "c": [
+                  {
+                    "t": "heading",
+                    "level": 2,
+                    "id": "{s.id}",
+                    "when": "s.heading",
+                    "parts": [
+                      {
+                        "text": "{s.n}",
+                        "mono": true
+                      },
+                      {
+                        "text": " {s.heading}"
+                      }
+                    ],
+                    "cls": "doc-h"
+                  },
+                  {
+                    "t": "text",
+                    "text": "{s.paragraphs}",
+                    "cls": "doc-p"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "footer": {
+      "t": "stack",
+      "cls": "foot",
+      "c": [
+        {
+          "t": "stack",
+          "cls": "foot-rule",
+          "c": []
+        },
+        {
+          "t": "grid",
+          "cls": "foot-main",
+          "c": [
+            {
+              "t": "stack",
+              "cls": "foot-brand",
+              "c": [
+                {
+                  "t": "image",
+                  "src": "{brand.logo}",
+                  "when": "brand.logo",
+                  "alt": "{brand.name}",
+                  "cls": "foot-logo"
+                },
+                {
+                  "t": "text",
+                  "text": "{brand.name}",
+                  "when": "!brand.logo",
+                  "cls": "foot-name"
+                },
+                {
+                  "t": "text",
+                  "text": "{line}",
+                  "when": "line",
+                  "cls": "foot-line"
+                },
+                {
+                  "t": "stack",
+                  "tag": "address",
+                  "when": "contact",
+                  "cls": "foot-contact",
+                  "each": "contact",
+                  "as": "row",
+                  "item": {
+                    "t": "text",
+                    "text": "{row}",
+                    "cls": "foot-contact-line"
+                  }
+                },
+                {
+                  "t": "row",
+                  "tag": "ul",
+                  "when": "links",
+                  "cls": "foot-links",
+                  "each": "links",
+                  "as": "l",
+                  "item": {
+                    "t": "stack",
+                    "tag": "li",
+                    "cls": "foot-item",
+                    "c": [
+                      {
+                        "t": "link",
+                        "to": "{l.to}",
+                        "text": "{l.label}",
+                        "cls": "foot-link"
+                      }
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "t": "stack",
+              "tag": "nav",
+              "label": "{t.help}",
+              "cls": "foot-col",
+              "c": [
+                {
+                  "t": "heading",
+                  "level": 2,
+                  "text": "{t.help}",
+                  "cls": "foot-h"
+                },
+                {
+                  "t": "stack",
+                  "tag": "ul",
+                  "cls": "foot-list",
+                  "each": "help",
+                  "as": "l",
+                  "item": {
+                    "t": "stack",
+                    "tag": "li",
+                    "cls": "foot-item",
+                    "c": [
+                      {
+                        "t": "link",
+                        "to": "{l.to}",
+                        "text": "{l.label}",
+                        "cls": "foot-link"
+                      }
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "t": "stack",
+              "tag": "nav",
+              "label": "{w.legalTitle}",
+              "cls": "foot-col",
+              "c": [
+                {
+                  "t": "heading",
+                  "level": 2,
+                  "text": "{w.legalTitle}",
+                  "cls": "foot-h"
+                },
+                {
+                  "t": "stack",
+                  "tag": "ul",
+                  "cls": "foot-list",
+                  "each": "legal",
+                  "as": "l",
+                  "item": {
+                    "t": "stack",
+                    "tag": "li",
+                    "cls": "foot-item",
+                    "c": [
+                      {
+                        "t": "link",
+                        "to": "{l.to}",
+                        "text": "{l.label}",
+                        "cls": "foot-link"
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "home.featured": {
+      "t": "stack",
+      "tag": "section",
+      "cls": "shelf",
+      "c": [
+        {
+          "t": "row",
+          "cls": "shelf-head",
+          "c": [
+            {
+              "t": "heading",
+              "level": 2,
+              "text": "{w.featuredTitle}",
+              "cls": "shelf-title"
+            },
+            {
+              "t": "link",
+              "to": "{seeAll.to}",
+              "text": "{seeAll.label}",
+              "cls": "shelf-all"
+            }
+          ]
+        },
+        {
+          "t": "grid",
+          "cls": "shelf-grid",
+          "each": "items",
+          "as": "item",
+          "item": "@product.card"
+        }
+      ]
+    },
+    "home.story": {
+      "t": "row",
+      "tag": "section",
+      "cls": "story",
+      "c": [
+        {
+          "t": "stack",
+          "when": "picture",
+          "cls": "story-frame",
+          "c": [
+            {
+              "t": "image",
+              "src": "{picture}",
+              "when": "picture",
+              "decorative": true,
+              "cls": "story-photo"
+            }
+          ]
+        },
+        {
+          "t": "stack",
+          "cls": "story-copy",
+          "c": [
+            {
+              "t": "text",
+              "text": "{w.storyTitle}",
+              "cls": "story-kicker"
+            },
+            {
+              "t": "heading",
+              "level": 2,
+              "text": "{title}",
+              "cls": "story-title"
+            },
+            {
+              "t": "text",
+              "text": "{text}",
+              "cls": "story-text"
+            },
+            {
+              "t": "link",
+              "to": "{more.to}",
+              "text": "{more.label}",
+              "cls": "story-more"
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "faces": [
+    {
+      "family": "Gloock",
+      "file": "fonts/gloock-400.woff2",
+      "weight": "400"
+    },
+    {
+      "family": "Hanken Grotesk",
+      "file": "fonts/hanken-grotesk-400.woff2",
+      "weight": "400"
+    },
+    {
+      "family": "Hanken Grotesk",
+      "file": "fonts/hanken-grotesk-500.woff2",
+      "weight": "500"
+    },
+    {
+      "family": "Hanken Grotesk",
+      "file": "fonts/hanken-grotesk-600.woff2",
+      "weight": "600"
+    },
+    {
+      "family": "Hanken Grotesk",
+      "file": "fonts/hanken-grotesk-700.woff2",
+      "weight": "700"
+    }
+  ],
+  "words": {
+    "en": {
+      "madeToOrder": "Made to order in our studio",
+      "yours": "Make it yours",
+      "featuredTitle": "From the shelf",
+      "benefitsTitle": "Why order from us",
+      "storyTitle": "From the studio",
+      "categoriesTitle": "What we make",
+      "legalTitle": "Legal"
+    },
+    "de": {
+      "madeToOrder": "In unserem Atelier auf Bestellung gefertigt",
+      "yours": "Persönlich gestalten",
+      "featuredTitle": "Aus dem Regal",
+      "benefitsTitle": "Warum bei uns bestellen",
+      "storyTitle": "Aus dem Atelier",
+      "categoriesTitle": "Was wir machen",
+      "legalTitle": "Rechtliches"
+    },
+    "fr": {
+      "madeToOrder": "Fait sur commande dans notre atelier",
+      "yours": "Personnalisez-le",
+      "featuredTitle": "Sur l'étagère",
+      "benefitsTitle": "Pourquoi commander chez nous",
+      "storyTitle": "Depuis l'atelier",
+      "categoriesTitle": "Ce que nous faisons",
+      "legalTitle": "Informations légales"
+    },
+    "cs": {
+      "madeToOrder": "Vyrobeno na zakázku v naší dílně",
+      "yours": "Přizpůsobte si ji",
+      "featuredTitle": "Z naší police",
+      "benefitsTitle": "Proč objednat u nás",
+      "storyTitle": "Z dílny",
+      "categoriesTitle": "Co vyrábíme",
+      "legalTitle": "Právní informace"
+    },
+    "da": {
+      "madeToOrder": "Lavet på bestilling i vores værksted",
+      "yours": "Gør den til din",
+      "featuredTitle": "Fra hylden",
+      "benefitsTitle": "Derfor skal du bestille hos os",
+      "storyTitle": "Fra værkstedet",
+      "categoriesTitle": "Det laver vi",
+      "legalTitle": "Juridiske oplysninger"
+    },
+    "ar": {
+      "madeToOrder": "يُصنع حسب الطلب في مشغلنا",
+      "yours": "خصّصها",
+      "featuredTitle": "من الرف",
+      "benefitsTitle": "لماذا تطلب منا",
+      "storyTitle": "من المشغل",
+      "categoriesTitle": "ما نصنعه",
+      "legalTitle": "معلومات قانونية"
+    },
+    "zh-CN": {
+      "madeToOrder": "在我们的工作室按订单制作",
+      "yours": "专属定制",
+      "featuredTitle": "架上精选",
+      "benefitsTitle": "为什么向我们订购",
+      "storyTitle": "来自工作室",
+      "categoriesTitle": "我们制作的",
+      "legalTitle": "法律信息"
+    },
+    "zh-TW": {
+      "madeToOrder": "在我們的工作室按訂單製作",
+      "yours": "專屬訂製",
+      "featuredTitle": "架上精選",
+      "benefitsTitle": "為什麼向我們訂購",
+      "storyTitle": "來自工作室",
+      "categoriesTitle": "我們製作的",
+      "legalTitle": "法律資訊"
+    }
+  },
+  "styles": {
+    "announcement": "css/announcement.css",
+    "home.hero": "css/home-hero.css",
+    "home.benefits": "css/home-benefits.css",
+    "home.categories": "css/home-categories.css",
+    "header": "css/header.css",
+    "product.card": "css/product-card.css",
+    "home.featured": "css/home-featured.css",
+    "home.story": "css/home-story.css",
+    "page.text": "css/page-text.css",
+    "footer": "css/footer.css"
+  }
+}

@@ -1,0 +1,13 @@
+.hb-ann { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 0.25rem 0.9rem; padding-block: 0.45rem; padding-inline: 1.5rem; background: var(--accent-2); color: var(--accent-2-fg); font-family: var(--font-text); font-size: 14px; line-height: 1.4; text-align: center; }
+.hb-ann-text { color: var(--accent-2-fg); }
+.hb-ann-fig { color: var(--accent-2-fg); }
+.hb-ann-link { display: inline-flex; align-items: center; min-block-size: 24px; color: var(--accent-2-fg); text-decoration: underline; text-underline-offset: 3px; transition: opacity 120ms; }
+.hb-ann-link:hover { opacity: 0.86; }
+.hb-ann-link:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+@container shop (max-width: 640px) {
+  .hb-ann { padding-inline: 1rem; font-size: 13px; }
+  .hb-ann-link { min-block-size: 44px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hb-ann-link { transition: none; }
+}

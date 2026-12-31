@@ -1,0 +1,20 @@
+.hb-head { display: grid; grid-template-columns: auto minmax(0, 1fr) minmax(12rem, 18rem) auto auto auto; grid-template-areas: "brand nav search account basket menu" "pages pages pages pages pages pages"; align-items: center; column-gap: 1.25rem; row-gap: 0.25rem; padding-block: 0.75rem; padding-inline: max(clamp(16px, 4cqi, 48px), calc(50cqi - 672px)); background: var(--surface); color: var(--fg); border-block-end: 3px double var(--border-strong); font-family: var(--font-text); }
+.hb-brand { grid-area: brand; display: inline-flex; align-items: center; gap: 0.6rem; min-block-size: 44px; text-decoration: none; color: var(--fg); transition: opacity 120ms; }
+.hb-brand:hover { opacity: 0.86; }
+.hb-brand:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+.hb-name { font-family: var(--font-display); font-weight: 700; font-size: 30px; line-height: 1; text-transform: uppercase; color: var(--fg); }
+.hb-logo { display: block; block-size: 40px; inline-size: auto; max-inline-size: 12rem; object-fit: contain; }
+.hb-pages { grid-area: pages; display: flex; flex-wrap: wrap; align-items: center; gap: 0 1rem; list-style: none; margin: 0; padding: 0; }
+.hb-page-item { display: flex; }
+.hb-page { display: inline-flex; align-items: center; min-block-size: 44px; padding-inline: 0.25rem; font-size: 15px; line-height: 1.3; color: var(--fg); text-decoration: none; transition: opacity 120ms; }
+.hb-page:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px; opacity: 0.86; }
+.hb-page:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+@container shop (max-width: 640px) {
+  .hb-head { grid-template-columns: minmax(0, 1fr) auto auto auto; grid-template-areas: "brand account basket menu" "search search search search" "nav nav nav nav" "pages pages pages pages"; column-gap: 0.5rem; padding-inline: 1rem; }
+  .hb-name { font-size: 26px; }
+  .hb-logo { block-size: 34px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hb-brand { transition: none; }
+  .hb-page { transition: none; }
+}

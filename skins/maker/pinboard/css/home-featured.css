@@ -1,0 +1,9 @@
+.feat{display:flex;flex-direction:column;gap:22px}
+.head{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:6px 16px}
+.h{margin:0;font-family:var(--font-heading);font-size:42px;font-weight:700;line-height:1.1}
+.all{display:inline-flex;align-items:center;min-block-size:44px;font-size:15px;font-weight:700;text-decoration:underline;text-underline-offset:5px}
+.list{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px 22px;padding-block-start:8px}
+@media (max-width: 899px){
+.h{font-size:30px}
+.list{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 12px}
+}

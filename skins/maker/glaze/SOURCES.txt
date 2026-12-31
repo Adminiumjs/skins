@@ -1,0 +1,6 @@
+# Each font file and the upstream file it is: "fonts/<file>.woff2 <https address>"
+fonts/gloock-400.woff2 https://registry.npmjs.org/@fontsource/gloock/-/gloock-5.3.1.tgz#package/files/gloock-latin-400-normal.woff2
+fonts/hanken-grotesk-400.woff2 https://registry.npmjs.org/@fontsource/hanken-grotesk/-/hanken-grotesk-5.3.1.tgz#package/files/hanken-grotesk-latin-400-normal.woff2
+fonts/hanken-grotesk-500.woff2 https://registry.npmjs.org/@fontsource/hanken-grotesk/-/hanken-grotesk-5.3.1.tgz#package/files/hanken-grotesk-latin-500-normal.woff2
+fonts/hanken-grotesk-600.woff2 https://registry.npmjs.org/@fontsource/hanken-grotesk/-/hanken-grotesk-5.3.1.tgz#package/files/hanken-grotesk-latin-600-normal.woff2
+fonts/hanken-grotesk-700.woff2 https://registry.npmjs.org/@fontsource/hanken-grotesk/-/hanken-grotesk-5.3.1.tgz#package/files/hanken-grotesk-latin-700-normal.woff2

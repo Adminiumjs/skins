@@ -1,0 +1,179 @@
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+  margin-block: 32px;
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-md);
+  overflow: hidden;
+  color: var(--fg);
+}
+.hero .hero-copy {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 22px;
+  padding-block: 64px;
+  padding-inline: 56px;
+  box-shadow: var(--shadow);
+}
+.hero .hero-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 78px;
+  line-height: 1.06;
+  color: var(--fg);
+  overflow-wrap: break-word;
+  text-wrap: balance;
+}
+.hero .hero-sub {
+  margin: 0;
+  max-inline-size: 34rem;
+  font-family: var(--font-text);
+  font-size: 18.5px;
+  line-height: 1.6;
+  color: var(--fg-muted);
+}
+.hero .hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 22px;
+  margin-block-start: 6px;
+}
+.hero .hero-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-block-size: 48px;
+  padding-block: 10px;
+  padding-inline: 26px;
+  background: var(--accent);
+  color: var(--accent-fg);
+  border-radius: var(--radius-control);
+  font-family: var(--font-text);
+  font-size: 16.5px;
+  font-weight: 600;
+  line-height: 1.25;
+  text-decoration: none;
+  box-shadow: var(--shadow);
+  transition: opacity 140ms ease;
+}
+.hero .hero-cta:hover {
+  opacity: 0.9;
+}
+.hero .hero-cta:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+.hero .hero-figure {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 8px;
+  min-block-size: 24px;
+  font-family: var(--font-text);
+  font-size: 15px;
+  line-height: 1.4;
+  color: var(--fg-muted);
+}
+.hero .hero-figure-icon {
+  align-self: center;
+  inline-size: 18px;
+  block-size: 18px;
+  color: var(--accent);
+}
+.hero .hero-figure-value {
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--fg);
+}
+.hero .hero-figure-unit {
+  color: var(--fg-muted);
+}
+.hero .hero-art {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-block-size: 440px;
+  padding: 40px;
+  border-inline-start: 1px solid var(--border-strong);
+  background-color: var(--surface-2);
+  background-image: repeating-linear-gradient(0deg, var(--border) 0 1px, transparent 1px 15px), repeating-linear-gradient(90deg, var(--border) 0 1px, transparent 1px 15px);
+  color: var(--fg);
+}
+.hero .hero-photo {
+  display: block;
+  inline-size: 100%;
+  max-inline-size: 420px;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border: 8px solid var(--surface);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-md);
+}
+.hero .hero-tile {
+  inline-size: 62%;
+  max-inline-size: 260px;
+  aspect-ratio: 1;
+  border: 10px solid var(--surface);
+  border-radius: 999px;
+  background-color: var(--surface-3);
+  background-image: linear-gradient(var(--surface-3) 0 50%, var(--accent) 50% 100%);
+  box-shadow: var(--shadow);
+  color: var(--fg);
+}
+@media (max-width: 1024px) {
+  .hero .hero-copy {
+    padding-block: 44px;
+    padding-inline: 36px;
+  }
+  .hero .hero-title {
+    font-size: 56px;
+  }
+  .hero .hero-art {
+    min-block-size: 340px;
+    padding: 28px;
+  }
+}
+@media (max-width: 640px) {
+  .hero {
+    grid-template-columns: minmax(0, 1fr);
+    margin-block: 16px;
+  }
+  .hero .hero-art {
+    order: -1;
+    min-block-size: 220px;
+    padding: 24px;
+    border-inline-start: 0;
+    border-block-end: 1px solid var(--border-strong);
+  }
+  .hero .hero-photo {
+    max-inline-size: 260px;
+  }
+  .hero .hero-tile {
+    inline-size: 150px;
+    border-width: 8px;
+  }
+  .hero .hero-copy {
+    gap: 16px;
+    padding-block: 28px;
+    padding-inline: 20px;
+  }
+  .hero .hero-title {
+    font-size: 40px;
+    line-height: 1.1;
+  }
+  .hero .hero-sub {
+    font-size: 16.5px;
+  }
+  .hero .hero-cta {
+    inline-size: 100%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero .hero-cta {
+    transition: none;
+  }
+}

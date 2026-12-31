@@ -1,0 +1,18 @@
+.hdr{background-color:var(--bg);color:var(--fg);border-block-end:1px solid var(--border-strong)}
+.top{display:flex;align-items:center;gap:12px;min-block-size:68px;max-inline-size:1440px;margin-inline:auto;padding-inline:clamp(16px, 4cqi, 48px)}
+.brand{display:inline-flex;align-items:center;gap:10px;min-block-size:44px;min-inline-size:0;text-decoration:none}
+.logo{inline-size:36px;block-size:36px;object-fit:contain;flex:none}
+.words{display:flex;flex-direction:column;gap:2px;min-inline-size:0}
+.name{font-family:var(--font-display);font-weight:800;font-size:34px;line-height:1;text-transform:uppercase;letter-spacing:.01em;color:var(--fg);white-space:nowrap}
+.tag{font-size:12.5px;font-weight:500;color:var(--fg-muted);white-space:nowrap}
+.tools{margin-inline-start:auto;display:flex;align-items:center;gap:8px}
+.navrow{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;min-block-size:48px;max-inline-size:1440px;margin-inline:auto;padding-inline:clamp(16px, 4cqi, 48px);border-block-start:1px solid var(--border-strong)}
+.pages{display:flex;flex-wrap:wrap;gap:4px}
+.pg{display:inline-flex;align-items:center;min-block-size:40px;padding-inline:12px;text-decoration:none}
+.pg-t{color:var(--fg-muted);font-weight:700;font-size:13px;text-transform:uppercase;letter-spacing:.06em}
+.pg:hover .pg-t{color:var(--fg);text-decoration:underline;text-underline-offset:3px}
+@container shop (max-width: 899px){
+.top{min-block-size:60px;gap:8px}
+.name{font-size:26px}
+.navrow{display:none}
+}

@@ -1,0 +1,9 @@
+.hb-sec { display: flex; flex-direction: column; gap: 1.5rem; padding-block: 2.5rem; padding-inline: 1.5rem; color: var(--fg); font-family: var(--font-text); }
+.hb-sec-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 0.5rem 1rem; }
+.hb-sec-title { margin: 0; padding-block-end: 0.3rem; border-block-end: 2px solid var(--accent); font-family: var(--font-heading); font-weight: 700; font-size: 34px; line-height: 1.1; text-transform: uppercase; color: var(--fg); }
+.hb-sec-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.25rem; }
+@container shop (max-width: 640px) {
+  .hb-sec { padding-block: 2rem; padding-inline: 1rem; gap: 1.1rem; }
+  .hb-sec-title { font-size: 26px; }
+  .hb-sec-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; }
+}

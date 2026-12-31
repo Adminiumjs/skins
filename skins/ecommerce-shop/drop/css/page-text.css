@@ -1,0 +1,12 @@
+.page{display:flex;flex-direction:column;gap:10px;max-inline-size:760px}
+.top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px;padding-block-end:10px;border-block-end:1px solid var(--border-strong)}
+.h{margin:0;font-family:var(--font-heading);font-weight:800;font-size:56px;line-height:.95;text-transform:uppercase;letter-spacing:.01em;color:var(--fg);overflow-wrap:anywhere}
+.changed{margin:0;font-size:13px;color:var(--fg-muted)}
+.body{font-size:16px;line-height:1.65;color:var(--fg)}
+.secs{display:flex;flex-direction:column}
+.s{padding-block:18px;border-block-start:1px solid var(--border-strong)}
+.s-h{margin:0;font-family:var(--font-heading);font-weight:800;font-size:28px;line-height:1;text-transform:uppercase;letter-spacing:.01em;color:var(--fg)}
+@container shop (max-width: 899px){
+.h{font-size:40px}
+.s-h{font-size:24px}
+}
