@@ -98,6 +98,34 @@
         "https://skin-shots.adminium.dev/skins/skin-maker-pinboard/1.0.0/home-phone-dark.png",
         "https://skin-shots.adminium.dev/skins/skin-maker-pinboard/1.0.0/home-phone-light.png"
       ]
+    },
+    {
+      "name": "@adminiumjs/add-on-skin-ecommerce-shop-drop",
+      "key": "skin-ecommerce-shop-drop",
+      "version": "1.0.1",
+      "integrity": "sha512-a4puDjxZmzVJPnk8HI6YTWFK8HAa1e+4GGVggL02fGpAlMl2ZfoKe0fJ+ALoM9VBx5oQ9bh7p8K6QtaXeFAVEQ==",
+      "fileCount": 28,
+      "publishedAt": "2026-12-31T12:19:23.000Z",
+      "shots": [
+        "https://skin-shots.adminium.dev/skins/skin-ecommerce-shop-drop/1.0.1/home-desktop-dark.png",
+        "https://skin-shots.adminium.dev/skins/skin-ecommerce-shop-drop/1.0.1/home-desktop-light.png",
+        "https://skin-shots.adminium.dev/skins/skin-ecommerce-shop-drop/1.0.1/home-phone-dark.png",
+        "https://skin-shots.adminium.dev/skins/skin-ecommerce-shop-drop/1.0.1/home-phone-light.png"
+      ]
+    },
+    {
+      "name": "@adminiumjs/add-on-skin-ecommerce-shop-harbour",
+      "key": "skin-ecommerce-shop-harbour",
+      "version": "1.0.1",
+      "integrity": "sha512-Gh98yiJzIkIlj7KzE4C51rq/TpnuYq9vtdcbD4ce5Vr/yigTgvpf4zx1l6DXtvqQ27tnmvcuFOlT/RRB50mzHw==",
+      "fileCount": 23,
+      "publishedAt": "2026-12-31T12:19:49.000Z",
+      "shots": [
+        "https://skin-shots.adminium.dev/skins/skin-ecommerce-shop-harbour/1.0.1/home-desktop-dark.png",
+        "https://skin-shots.adminium.dev/skins/skin-ecommerce-shop-harbour/1.0.1/home-desktop-light.png",
+        "https://skin-shots.adminium.dev/skins/skin-ecommerce-shop-harbour/1.0.1/home-phone-dark.png",
+        "https://skin-shots.adminium.dev/skins/skin-ecommerce-shop-harbour/1.0.1/home-phone-light.png"
+      ]
     }
   ]
 }
